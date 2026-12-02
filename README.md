@@ -62,9 +62,9 @@ Lokálně: `npx playwright install chromium && npm run e2e`, případně se syst
 
 Vercel: framework preset **Vite**, build `npm run build`, výstup `dist`. Žádná další konfigurace není potřeba.
 
-## Upozornění
+## Upozornění a vyloučení odpovědnosti
 
-Checklist je orientační pomůcka. Nenahrazuje posouzení pověřencem pro ochranu osobních údajů ani právní poradenství.
+Checklist je bezplatná orientační pomůcka. Není to právní poradenství, právní stanovisko, posouzení souladu s GDPR ani jiná odborná služba a není to oficiální materiál MŠMT, ÚOOÚ ani jiného úřadu. Výsledek vychází jen z neověřených odpovědí uživatele a není schválením aplikace. Autor neposkytuje žádné záruky a v rozsahu, který připouštějí právní předpisy, nenese odpovědnost za škodu nebo jinou újmu vzniklou jeho použitím. Plné znění je v [`src/legal.ts`](src/legal.ts) a v patičce webu.
 
 ## Autor a licence
 

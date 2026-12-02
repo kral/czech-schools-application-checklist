@@ -9,6 +9,7 @@ import {
   VERDICT,
   selectedOption,
 } from "../evaluate.ts";
+import { DISCLAIMER_SHORT } from "../legal.ts";
 import type { Answers, AppInfo, Question } from "../model.ts";
 import { collectActs, shortRef } from "../report.ts";
 import { LevelBadge } from "./LevelBadge.tsx";
@@ -205,8 +206,8 @@ export function PrintReport({ info, questions, answers, evaluation, date }: Prop
       <PrintSources questions={questions} />
       <Typeset>
         <p className="print-footer">
-          Checklist {CHECKLIST_VERSION}, {REPO_URL}. Orientační pomůcka, nenahrazuje právní
-          poradenství. Vyhodnocení vzniklo v prohlížeči, odpovědi se nikam neodeslaly.
+          {DISCLAIMER_SHORT} Checklist {CHECKLIST_VERSION}, {REPO_URL}. Vyhodnocení vzniklo v
+          prohlížeči, odpovědi se nikam neodeslaly.
         </p>
       </Typeset>
     </section>

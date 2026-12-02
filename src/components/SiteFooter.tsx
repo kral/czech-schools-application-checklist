@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 import { AUTHOR, CHECKLIST_VERSION, ISSUES_URL, LEGAL_AS_OF, REPO_URL } from "../config.ts";
 import { ACTS } from "../data/acts.ts";
+import { DISCLAIMER, DISCLAIMER_TITLE } from "../legal.ts";
 import type { LegalRef } from "../model.ts";
 import { HOSTING_NOTE } from "../privacy.ts";
 import { cz } from "../typography.ts";
@@ -23,11 +24,15 @@ export function SiteFooter(): ReactElement {
         <LegalRefs refs={ALL_ACTS} />
       </details>
       <Inspiration />
+      <section className="legal" aria-labelledby="legal-title">
+        <h2 id="legal-title">{DISCLAIMER_TITLE}</h2>
+        {DISCLAIMER.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
       <Typeset>
         <p className="small">
-          Verze checklistu {CHECKLIST_VERSION}, právní stav ke dni {LEGAL_AS_OF}. Checklist je
-          orientační pomůcka a nenahrazuje posouzení pověřencem pro ochranu osobních údajů ani
-          právní poradenství. Nejde o oficiální materiál MŠMT ani Úřadu pro ochranu osobních údajů.
+          Verze checklistu {CHECKLIST_VERSION}, právní stav ke dni {LEGAL_AS_OF}.
         </p>
         <p className="small">
           {HOSTING_NOTE} Že stránka nic neodesílá, si může kdokoli ověřit ve zdrojovém kódu.

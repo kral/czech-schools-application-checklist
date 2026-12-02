@@ -48,6 +48,7 @@ export default defineConfig({
         "src/privacy.ts",
         "src/session.ts",
         "src/report.ts",
+        "src/legal.ts",
         "src/data/**",
       ],
       thresholds: { lines: 100, functions: 100, branches: 100, statements: 100 },
