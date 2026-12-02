@@ -4,6 +4,13 @@ import { QUESTIONS } from "./data/questions.ts";
 import { type Evaluation, evaluate, visibleQuestions } from "./evaluate.ts";
 import type { Answers, AppInfo, Question } from "./model.ts";
 import { type Progress, progress as computeProgress } from "./progress.ts";
+import {
+  EMPTY_SESSION,
+  browserSession,
+  clearSession,
+  loadSession,
+  saveSession,
+} from "./session.ts";
 
 export interface Checklist {
   readonly answers: Answers;
@@ -16,21 +23,23 @@ export interface Checklist {
   readonly reset: () => void;
 }
 
-const EMPTY_INFO: AppInfo = { appName: "" };
-
 function warnBeforeLeaving(event: BeforeUnloadEvent): void {
   event.preventDefault();
 }
 
 /**
- * Stav checklistu žije jen v paměti otevřené stránky. Nic se neukládá do prohlížeče ani
- * neodesílá; po zavření nebo obnovení stránky odpovědi zmizí. Proto se před odchodem
- * s rozpracovanými odpověďmi zobrazí upozornění prohlížeče.
+ * Stav checklistu. Drží se jen v sessionStorage této karty (přežije obnovení, zmizí po zavření
+ * karty) a nikam se neodesílá. Před zavřením karty s rozpracovanými odpověďmi prohlížeč upozorní.
  */
 export function useChecklist(): Checklist {
-  const [answers, setAnswers] = useState<Answers>({});
-  const [info, setInfo] = useState<AppInfo>(EMPTY_INFO);
+  const [initial] = useState(() => loadSession(browserSession()));
+  const [answers, setAnswers] = useState<Answers>(initial.answers);
+  const [info, setInfo] = useState<AppInfo>(initial.info);
   const hasAnswers = Object.keys(answers).length > 0;
+
+  useEffect(() => {
+    saveSession(browserSession(), { answers, info });
+  }, [answers, info]);
 
   useEffect(() => {
     if (!hasAnswers) {
@@ -51,8 +60,9 @@ export function useChecklist(): Checklist {
   }, []);
 
   const reset = useCallback((): void => {
-    setAnswers({});
-    setInfo(EMPTY_INFO);
+    clearSession(browserSession());
+    setAnswers(EMPTY_SESSION.answers);
+    setInfo(EMPTY_SESSION.info);
   }, []);
 
   return { answers, info, questions, evaluation, progress, setInfo, answer, reset };

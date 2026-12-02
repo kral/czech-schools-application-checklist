@@ -53,10 +53,6 @@
         "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
       },
       {
-        "name": "sessionStorage",
-        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
-      },
-      {
         "name": "indexedDB",
         "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
       },
@@ -86,11 +82,6 @@
       {
         "object": "globalThis",
         "property": "localStorage",
-        "message": "Checklist nic neukl\u00e1d\u00e1."
-      },
-      {
-        "object": "globalThis",
-        "property": "sessionStorage",
         "message": "Checklist nic neukl\u00e1d\u00e1."
       },
       {

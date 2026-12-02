@@ -121,7 +121,7 @@ export function PrintReport({ info, questions, answers, evaluation, date }: Prop
         <p className="print-footer">
           Právní stav ke dni {LEGAL_AS_OF}. Vyhodnocení je orientační pomůcka pro učitele a
           nenahrazuje posouzení pověřencem pro ochranu osobních údajů ani právní poradenství.
-          Vyhodnocení vzniklo v prohlížeči, odpovědi se nikam neodeslaly ani neuložily.
+          Vyhodnocení vzniklo v prohlížeči, odpovědi se nikam neodeslaly.
         </p>
       </Typeset>
     </section>

@@ -1,8 +1,8 @@
 /** Ujištění o soukromí. Každé tvrzení je vynucené technicky (CSP, lint), viz README. */
-export const PRIVACY_TITLE = "Nic se neukládá ani neodesílá";
+export const PRIVACY_TITLE = "Nic se neodesílá";
 
 export const PRIVACY_POINTS: readonly string[] = [
-  "Odpovědi existují jen v otevřené stránce. Neukládají se do prohlížeče ani na žádný server a po zavření nebo obnovení stránky zmizí.",
+  "Odpovědi se nikam neodesílají. Drží si je jen tato karta prohlížeče, takže přežijí obnovení stránky, a po zavření karty se smažou.",
   "Stránka nepoužívá cookies, analytiku ani sledování a nenačítá nic z cizích serverů.",
   "PDF vzniká přímo ve vašem prohlížeči a ukládáte si ho sami, kam chcete.",
   "Checklist se neptá na údaje o žácích ani na vaše jméno.",

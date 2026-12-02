@@ -36,7 +36,8 @@ describe("security headers", () => {
 describe("privacy copy", () => {
   it("promises no storage, no sending and no tracking", () => {
     const text = PRIVACY_POINTS.join(" ");
-    expect(text).toContain("Neukládají se do prohlížeče");
+    expect(text).toContain("nikam neodesílají");
+    expect(text).toContain("po zavření karty se smažou");
     expect(text).toContain("nepoužívá cookies");
   });
 });
