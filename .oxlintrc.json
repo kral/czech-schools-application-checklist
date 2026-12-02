@@ -1,0 +1,221 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "react-perf",
+    "jsx-a11y",
+    "import",
+    "promise",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error",
+    "pedantic": "error"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
+    "eslint/curly": "error",
+    "eslint/eqeqeq": "error",
+    "eslint/no-alert": "error",
+    "eslint/no-console": "error",
+    "eslint/no-else-return": "error",
+    "eslint/no-nested-ternary": "error",
+    "eslint/no-param-reassign": "error",
+    "eslint/no-var": "error",
+    "eslint/prefer-const": "error",
+    "eslint/prefer-template": "error",
+    "import/no-cycle": "error",
+    "import/no-default-export": "error",
+    "import/no-duplicates": "error",
+    "react/jsx-key": "error",
+    "react/no-array-index-key": "error",
+    "react/self-closing-comp": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/explicit-module-boundary-types": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "unicorn/prefer-query-selector": "error",
+    "eslint/no-restricted-globals": [
+      "error",
+      {
+        "name": "localStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "indexedDB",
+        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "caches",
+        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      }
+    ],
+    "eslint/no-restricted-properties": [
+      "error",
+      {
+        "object": "globalThis",
+        "property": "localStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1."
+      },
+      {
+        "object": "globalThis",
+        "property": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "localStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "navigator",
+        "property": "sendBeacon",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "document",
+        "property": "cookie",
+        "message": "Checklist nepou\u017e\u00edv\u00e1 cookies."
+      },
+      {
+        "object": "globalThis",
+        "property": "indexedDB",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "globalThis",
+        "property": "caches",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "globalThis",
+        "property": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "globalThis",
+        "property": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "globalThis",
+        "property": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "localStorage",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "self",
+        "property": "indexedDB",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "self",
+        "property": "caches",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "self",
+        "property": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "indexedDB",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "window",
+        "property": "caches",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "window",
+        "property": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/data/**"],
+      "rules": {
+        "eslint/max-lines": "off"
+      }
+    },
+    {
+      "files": ["playwright.config.ts", "vite.config.ts", "vitest.config.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["e2e/**"],
+      "rules": {
+        "eslint/no-restricted-properties": "off",
+        "eslint/no-restricted-globals": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["coverage", "dist", "playwright-report", "test-results"]
+}

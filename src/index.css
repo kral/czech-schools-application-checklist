@@ -1,0 +1,1554 @@
+@import "./fonts.css";
+
+/*
+ * Vizuální směr „školní inkoust a semafor“:
+ * inkoustově modrá nese identitu, žlutá zvýrazňovače akci, semafor výsledek.
+ * Barva nikdy nenese význam sama, úrovně mají i vlastní tvar ikony a text.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Barvy */
+  --ink: #1a2460;
+  --ink-deep: #0b1136;
+  --ink-soft: #c5cbef;
+  --marker: #ffd447;
+  --text: #171c3a;
+  --muted: #535c85;
+  --line: #d5daee;
+  --line-strong: #7f89bb;
+  --progress-fill: var(--ink);
+  --paper: #ffffff;
+  --bg: #eff1f9;
+  --tint: #eef0fc;
+  --link: #2337b8;
+  --focus: #2337b8;
+  --ok: #136c40;
+  --ok-bg: #e1f5e9;
+  --warn: #7f4700;
+  --warn-bg: #fff0d1;
+  --stop: #ad2116;
+  --stop-bg: #fdeae7;
+  --lamp-ok: #35c97a;
+  --lamp-warn: #ffb81f;
+  --lamp-stop: #f0564a;
+  --lamp-off: #2a3368;
+  --primary-bg: var(--marker);
+  --primary-text: var(--ink-deep);
+  --primary-edge: var(--ink-deep);
+  --number-bg: var(--ink);
+
+  /* Písmo: škála 1,2 od základu 1rem */
+  --font-display: "Bricolage Grotesque", "Source Sans 3", system-ui, sans-serif;
+  --font-text: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step--1: 0.833rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.44rem;
+  --step-3: 1.728rem;
+  --measure: 68ch;
+
+  /* Tvar */
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --card-pad: 1.25rem;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --text: #eceefb;
+    --muted: #a9b1d8;
+    --line: #2c356a;
+    --line-strong: #6570ad;
+    --progress-fill: var(--link);
+    --paper: #161c42;
+    --bg: #0b0f29;
+    --tint: #1f2757;
+    --link: #a9b9ff;
+    --focus: #ffd447;
+    --ok: #74e0a6;
+    --ok-bg: #10382a;
+    --warn: #ffcb6b;
+    --warn-bg: #3d2d08;
+    --stop: #ffa399;
+    --stop-bg: #451a1c;
+    --primary-edge: transparent;
+    --number-bg: #34408c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  /* Fokus a cíle odkazů nesmí skončit pod přilepenou lištou průběhu. */
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+p {
+  margin: 0 0 0.75em;
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.screen {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+.small {
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+/* Úvod: inkoustový pás přes celou šířku okna */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 1.25rem 0 4.5rem;
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
+
+.intro > * {
+  grid-column: 1 / -1;
+}
+
+.intro + main {
+  position: relative;
+  margin-top: -3rem;
+}
+
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.brand-domain {
+  padding: 0.2rem 0.65rem;
+  color: var(--ink-deep);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  background: var(--marker);
+  border-radius: 999px;
+}
+
+.brand-mark {
+  width: auto;
+  height: 1.6rem;
+}
+
+.intro h1 {
+  grid-column: 1;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.1rem, 9.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.intro p:not(.brand) {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  max-width: 34rem;
+}
+
+.intro p.small {
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.intro p.inspiration-cta {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+}
+
+.inspiration-cta a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  font-size: var(--step-0);
+  line-height: 1.35;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--marker) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--marker) 55%, transparent);
+  border-left: 0.3rem solid var(--marker);
+  border-radius: var(--radius-control);
+}
+
+.inspiration-cta a:hover .inspiration-text {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.inspiration-kicker {
+  padding: 0.1rem 0.5rem;
+  color: var(--ink-deep);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--marker);
+  border-radius: 999px;
+}
+
+.inspiration-text {
+  flex: 1 1 14rem;
+  font-weight: 600;
+}
+
+.back-to-top {
+  margin: 1rem 0 0;
+}
+
+.back-to-top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.inspiration-arrow {
+  color: var(--marker);
+  font-weight: 700;
+}
+
+.privacy {
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
+  max-width: 34rem;
+  color: #fff;
+  background: color-mix(in srgb, #fff 9%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 28%, transparent);
+  border-radius: var(--radius-control);
+}
+
+.privacy summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
+}
+
+.privacy summary::-webkit-details-marker {
+  display: none;
+}
+
+.privacy summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.privacy[open] summary::after {
+  content: "−";
+}
+
+.privacy summary::before {
+  content: "";
+  flex: none;
+  width: 1.05rem;
+  height: 1.2rem;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M3 7V5a4 4 0 0 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm2 0h4V5a2 2 0 0 0-4 0z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.privacy ul {
+  margin: 0.4rem 0 0.3rem;
+  padding-left: 1.1rem;
+  font-size: var(--step-0);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.privacy li + li {
+  margin-top: 0.3rem;
+}
+
+.hero-art {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 23 / 27;
+  margin-bottom: 1.25rem;
+}
+
+.hero-phone {
+  position: absolute;
+  left: 2%;
+  top: 4%;
+  width: 66%;
+  height: auto;
+  rotate: -7deg;
+}
+
+.hero-phone-body {
+  fill: #f6f7fd;
+  stroke: var(--ink-deep);
+  stroke-width: 4;
+}
+
+.hero-phone-speaker {
+  fill: var(--ink-soft);
+}
+
+.hero-tile {
+  fill: #d3d8f3;
+}
+
+.hero-tile-asked {
+  fill: var(--marker);
+  stroke: var(--ink-deep);
+  stroke-width: 3.5;
+}
+
+.hero-question-mark {
+  fill: none;
+  stroke: var(--ink-deep);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-semaphore {
+  position: absolute;
+  right: 0;
+  top: 22%;
+  width: 33%;
+  height: auto;
+  rotate: 6deg;
+}
+
+/* Semafor */
+
+.semaphore {
+  display: block;
+  flex: none;
+}
+
+.semaphore-housing {
+  fill: var(--ink-deep);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.lamp circle {
+  fill: var(--lamp-off);
+}
+
+.lamp path {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lamp-lit path {
+  stroke: var(--ink-deep);
+}
+
+.lamp-ok.lamp-lit circle {
+  fill: var(--lamp-ok);
+}
+
+.lamp-warn.lamp-lit circle {
+  fill: var(--lamp-warn);
+}
+
+.lamp-stop.lamp-lit circle {
+  fill: var(--lamp-stop);
+}
+
+/* Karty */
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 3px 0 var(--line);
+  padding: var(--card-pad);
+  margin: 1.25rem 0;
+}
+
+.card h2 {
+  font-size: var(--step-2);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.field input {
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--paper);
+  min-height: 3rem;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-control);
+}
+
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Otázka */
+
+fieldset.question {
+  min-width: 0;
+}
+
+.question legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.question legend + * {
+  clear: both;
+}
+
+.question-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  margin-top: -0.2rem;
+  padding: 0 0.4rem;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--number-bg);
+  font-size: var(--step-0);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: var(--step-0);
+  margin: 0;
+  padding-top: 0.5rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    background-color 0.12s;
+}
+
+.option:hover {
+  border-color: var(--line-strong);
+}
+
+.option.selected {
+  border-color: var(--link);
+  background: var(--tint);
+  font-weight: 600;
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.option input {
+  appearance: none;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.15rem 0 0;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.option input:checked {
+  border-color: var(--link);
+  background: radial-gradient(circle, var(--link) 0 42%, var(--paper) 46%);
+}
+
+.option input:focus-visible {
+  outline: none;
+}
+
+.advice {
+  display: block;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-control);
+}
+
+.advice .badge {
+  margin-right: 0.3rem;
+}
+
+.advice-ok {
+  background: var(--ok-bg);
+}
+
+.advice-warn {
+  background: var(--warn-bg);
+}
+
+.advice-stop {
+  background: var(--stop-bg);
+}
+
+.advice-info {
+  background: var(--tint);
+}
+
+/* Odznaky úrovní: tvar ikony + text + barva */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.6rem 0.1rem 0.3rem;
+  border: 1.5px solid currentcolor;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: var(--step--1);
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}
+
+.badge-ok {
+  color: var(--ok);
+}
+
+.badge-warn {
+  color: var(--warn);
+}
+
+.badge-stop {
+  color: var(--stop);
+}
+
+.badge-followup {
+  padding-left: 0.6rem;
+  color: var(--link);
+}
+
+.level-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.level-icon-shape {
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.level-icon-glyph {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Accordion „Proč se ptáme“ */
+
+.why {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
+}
+
+.why summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  border-radius: 8px;
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.why summary::-webkit-details-marker {
+  display: none;
+}
+
+.why summary::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 0.7rem 2px no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / 2px 0.7rem no-repeat,
+    var(--tint);
+}
+
+.why[open] summary::before {
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 0.7rem 2px no-repeat,
+    var(--tint);
+}
+
+.why summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.why p {
+  margin-top: 0.5rem;
+}
+
+.comparison {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.comparison th,
+.comparison td {
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.comparison thead th {
+  font-family: var(--font-display);
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.comparison tbody th {
+  width: 22%;
+  font-weight: 700;
+}
+
+/* Na úzkém displeji se srovnání skládá pod sebe, aby se tabulka nemusela posouvat do strany. */
+@media (max-width: 40rem) {
+  .comparison thead {
+    display: none;
+  }
+
+  .comparison tr,
+  .comparison th,
+  .comparison td {
+    display: block;
+    width: auto;
+  }
+
+  .comparison tbody th {
+    width: auto;
+    padding-top: 1rem;
+    border-bottom: 0;
+  }
+
+  .comparison td {
+    padding-top: 0.15rem;
+  }
+
+  .comparison td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+}
+
+.refs {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-control);
+  background: var(--tint);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+.refs li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.refs li + li {
+  margin-top: 0.4rem;
+}
+
+.refs li::before {
+  content: "§";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Výsledek */
+
+.result {
+  margin-top: 2rem;
+  border-width: 2px;
+  border-color: var(--line-strong);
+  box-shadow: 0 3px 0 var(--line-strong);
+}
+
+.verdict-semaphore {
+  width: auto;
+  height: 3.75rem;
+  margin: 0 0 1rem;
+}
+
+.result .semaphore-housing {
+  stroke: none;
+}
+
+.verdict h2 {
+  font-size: var(--step-3);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.verdict-ok,
+.verdict-warn,
+.verdict-stop {
+  margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 0;
+  padding: var(--card-pad);
+  border-radius: calc(var(--radius-card) - 2px) calc(var(--radius-card) - 2px) 0 0;
+}
+
+.verdict-ok {
+  background: var(--ok-bg);
+}
+
+.verdict-warn {
+  background: var(--warn-bg);
+}
+
+.verdict-stop {
+  background: var(--stop-bg);
+}
+
+.verdict > p {
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.verdict > p.disclaimer,
+.disclaimer {
+  max-width: none;
+  font-size: var(--step-0);
+  color: var(--muted);
+}
+
+.verdict-notes p {
+  max-width: none;
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid currentcolor;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  font-size: var(--step-0);
+  font-weight: 600;
+}
+
+.stale {
+  margin: 1rem 0 0;
+  padding: 0.7rem 1rem;
+  max-width: 34rem;
+  border-radius: var(--radius-control);
+  background: var(--warn-bg);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.findings-title,
+.leadership h3 {
+  margin: 1.25rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.leadership {
+  margin-top: 1.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+}
+
+.leadership ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+  font-size: var(--step-0);
+}
+
+.leadership li + li {
+  margin-top: 0.3rem;
+}
+
+.leadership .cite {
+  color: var(--muted);
+}
+
+.findings {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.findings li {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.findings li + li {
+  margin-top: 0.5rem;
+}
+
+.findings strong {
+  display: block;
+  margin: 0.35rem 0 0.15rem;
+  font-family: var(--font-display);
+  line-height: 1.25;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 3rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--text);
+}
+
+button.primary {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  padding-inline: 1.5rem;
+  color: var(--primary-text);
+  background: var(--primary-bg);
+  border-color: var(--primary-edge);
+  box-shadow: 0 3px 0 var(--primary-edge);
+}
+
+button.primary:hover {
+  border-color: var(--primary-edge);
+  translate: 0 1px;
+  box-shadow: 0 2px 0 var(--primary-edge);
+}
+
+button.primary:active {
+  translate: 0 3px;
+  box-shadow: none;
+}
+
+.legal {
+  max-width: var(--measure);
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  background: var(--tint);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.legal h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+}
+
+.legal p {
+  margin: 0 0 0.5rem;
+}
+
+.legal p:last-child {
+  margin-bottom: 0;
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+}
+
+.site-footer .why {
+  margin-bottom: 1rem;
+}
+
+/* Průběh vyplnění, cíle odkazů a čtečky */
+
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 calc(var(--card-pad) * -0.5);
+  padding: 0.6rem calc(var(--card-pad) * 0.5);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+
+.progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.progress-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+}
+
+.progress-count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress progress {
+  display: block;
+  width: 100%;
+  height: 0.4rem;
+  margin-top: 0.4rem;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.progress progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.progress progress::-webkit-progress-value {
+  background: var(--progress-fill);
+  border-radius: 999px;
+}
+
+.progress progress::-moz-progress-bar {
+  background: var(--progress-fill);
+  border-radius: 999px;
+}
+
+.question,
+.result {
+  scroll-margin-top: 5rem;
+}
+
+.missing {
+  padding-left: 1.2rem;
+}
+
+.missing li + li {
+  margin-top: 0.25rem;
+}
+
+.confirm {
+  align-items: center;
+  margin-top: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.print-report {
+  display: none;
+}
+
+@media screen and (min-width: 40rem) {
+  .comparison,
+  .legal,
+  .site-footer .small {
+    font-size: 0.9375rem;
+  }
+
+  .leadership ul {
+    font-size: 1.0625rem;
+  }
+
+  :root {
+    --card-pad: 1.75rem;
+  }
+
+  body {
+    font-size: 1.1875rem;
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+    column-gap: 2rem;
+    padding: 1.75rem 0 5.5rem;
+  }
+
+  .intro > * {
+    grid-column: 1;
+  }
+
+  .brand {
+    margin-bottom: 2.5rem;
+  }
+
+  .intro h1 {
+    font-size: 3.4rem;
+  }
+
+  .intro p:not(.brand) {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .intro p.small {
+    font-size: var(--step-0);
+  }
+
+  .hero-art {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
+
+  .privacy {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Tisk a PDF: A4, čitelné i černobíle (tvary ikon, rámečky, žádné barevné plochy) */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 18mm 20mm;
+
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 8.5pt;
+      color: #444;
+    }
+  }
+
+  :root {
+    --text: #000;
+    --muted: #444;
+    --paper: #fff;
+    --line: #999;
+  }
+
+  html {
+    font-size: 10.5pt;
+  }
+
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .screen {
+    display: none;
+  }
+
+  .print-report {
+    display: block;
+  }
+
+  .print-report p {
+    margin: 0 0 3pt;
+    max-width: none;
+  }
+
+  .print-report h1,
+  .print-report h2,
+  .print-report h3 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  .print-report .brand {
+    margin: 0 0 14pt;
+    padding-bottom: 7pt;
+    border-bottom: 1.5pt solid #000;
+    font-size: 10.5pt;
+  }
+
+  .print-report .brand-mark {
+    height: 15pt;
+  }
+
+  .print-report h1 {
+    font-size: 21pt;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 10pt;
+  }
+
+  .print-report > h2 {
+    font-size: 14pt;
+    line-height: 1.2;
+    margin: 18pt 0 2pt;
+  }
+
+  .print-report h3 {
+    font-size: 11.5pt;
+    line-height: 1.25;
+    margin: 0 0 4pt;
+  }
+
+  .print-report .question-number {
+    display: inline;
+    padding: 0;
+    color: #000;
+    background: none;
+    font-size: inherit;
+  }
+
+  .print-meta {
+    border-collapse: collapse;
+    margin-bottom: 12pt;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-meta th {
+    text-align: left;
+    padding: 0 14pt 1pt 0;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .print-meta td {
+    font-weight: 700;
+  }
+
+  .print-verdict {
+    display: flow-root;
+    padding: 11pt 13pt;
+    border: 1.5pt solid #000;
+    border-radius: 8pt;
+  }
+
+  .print-verdict h2,
+  .print-verdict > p {
+    break-after: avoid;
+  }
+
+  /* Blok pro vedení a podpis drží pohromadě na jedné straně */
+  .print-leadership {
+    break-inside: avoid;
+  }
+
+  .print-footer {
+    margin-top: 20pt;
+  }
+
+  .print-verdict {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .print-why {
+    font-size: 8pt;
+    line-height: 1.3;
+  }
+
+  .print-next {
+    margin: 2pt 0 6pt;
+    font-size: 9pt;
+    font-style: italic;
+  }
+
+  .verdict-notes p {
+    margin: 4pt 0 0;
+    padding: 3pt 6pt;
+    border-left: 2pt solid #000;
+    background: none;
+    font-size: 9.5pt;
+  }
+
+  .leadership {
+    display: none;
+  }
+
+  .print-verdict.verdict-ok,
+  .print-verdict.verdict-warn,
+  .print-verdict.verdict-stop {
+    margin: 0;
+    background: none;
+  }
+
+  .print-verdict .verdict-semaphore {
+    float: right;
+    height: 30pt;
+    margin: 0 0 6pt 12pt;
+  }
+
+  .print-verdict h2 {
+    font-size: 16pt;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 4pt;
+  }
+
+  .print-verdict .findings {
+    clear: both;
+    margin-top: 8pt;
+  }
+
+  .print-verdict .findings li {
+    padding: 6pt 0 0;
+    border-top: 0.5pt solid var(--line);
+    border-radius: 0;
+    break-inside: avoid;
+  }
+
+  .print-verdict .findings li + li {
+    margin-top: 6pt;
+  }
+
+  .print-verdict .findings strong {
+    margin: 2pt 0 0;
+  }
+
+  /* Semafor v tisku: obrys, svítí jen jedno světlo a má symbol */
+  .semaphore-housing {
+    fill: #fff;
+    stroke: #000;
+    stroke-width: 2.5;
+  }
+
+  .lamp circle {
+    fill: #fff;
+    stroke: #999;
+    stroke-width: 1.5;
+  }
+
+  .lamp-lit circle {
+    stroke: #000;
+    stroke-width: 2.5;
+  }
+
+  .lamp-lit path {
+    stroke: #000;
+  }
+
+  .badge {
+    padding-block: 0;
+    border-width: 0.75pt;
+    font-size: 8.5pt;
+    background: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .level-icon-glyph {
+    stroke: #fff;
+  }
+
+  .print-verdict .disclaimer {
+    margin-top: 4pt;
+    font-size: 8.5pt;
+    color: #333;
+  }
+
+  .print-verdict .findings p {
+    margin: 0 0 2pt;
+  }
+
+  .print-why {
+    font-size: 8.5pt;
+    color: #333;
+  }
+
+  .print-answers {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+
+  .print-answers th,
+  .print-answers td {
+    padding: 3pt 6pt 3pt 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 0.5pt solid var(--line);
+  }
+
+  .print-answers thead th {
+    border-bottom: 1pt solid #000;
+    font-weight: 700;
+  }
+
+  .print-answers td:first-child {
+    width: 58%;
+  }
+
+  .print-answers tr {
+    break-inside: avoid;
+  }
+
+  .print-checks {
+    margin: 4pt 0 10pt;
+    padding: 0;
+    list-style: none;
+    font-size: 9.5pt;
+  }
+
+  .print-checks li {
+    position: relative;
+    padding-left: 15pt;
+    margin-bottom: 3pt;
+    break-inside: avoid;
+  }
+
+  .print-checks li::before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    top: -0.5pt;
+    font-size: 11pt;
+  }
+
+  .print-cite {
+    color: var(--muted);
+    font-size: 8pt;
+  }
+
+  .print-signoff {
+    padding: 8pt 10pt 2pt;
+    border: 1pt solid #000;
+    border-radius: 6pt;
+    break-inside: avoid;
+    font-size: 9.5pt;
+  }
+
+  .print-line {
+    display: flex;
+    gap: 6pt;
+    margin: 0 0 9pt;
+  }
+
+  .print-line::after {
+    content: "";
+    flex: 1;
+    border-bottom: 0.75pt solid #000;
+  }
+
+  .print-line span {
+    white-space: nowrap;
+  }
+
+  .print-decision {
+    margin: 0 0 9pt;
+  }
+
+  .print-sources {
+    margin: 4pt 0 0;
+    padding-left: 14pt;
+    font-size: 8.5pt;
+  }
+
+  .print-sources li {
+    margin-bottom: 2pt;
+    break-inside: avoid;
+  }
+
+  .print-sources span {
+    display: block;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .refs {
+    margin: 4pt 0 0;
+    padding: 0;
+    background: none;
+    font-size: 8.5pt;
+  }
+
+  .refs li + li {
+    margin-top: 1pt;
+  }
+
+  .refs li::before {
+    color: #000;
+  }
+
+  .refs a {
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  /* Adresa předpisu vpravo na řádku, aby zůstal název a ustanovení pohromadě */
+  .refs a::after {
+    content: attr(href);
+    float: right;
+    margin-left: 10pt;
+    color: var(--muted);
+    font-size: 7.5pt;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .print-footer {
+    margin-top: 16pt;
+    padding-top: 6pt;
+    border-top: 1.5pt solid #000;
+    color: var(--muted);
+    font-size: 8.5pt;
+    break-inside: avoid;
+  }
+}
