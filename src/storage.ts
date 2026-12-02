@@ -7,7 +7,7 @@ export interface SavedState {
   readonly info: AppInfo;
 }
 
-export const EMPTY_INFO: AppInfo = { appName: "", appUrl: "", teacher: "", subject: "" };
+export const EMPTY_INFO: AppInfo = { appName: "" };
 
 function isStringRecord(value: unknown): value is Record<string, string> {
   return (
@@ -31,7 +31,7 @@ export function loadState(): SavedState {
     const { answers, info } = parsed as { answers?: unknown; info?: unknown };
     return {
       answers: isStringRecord(answers) ? answers : {},
-      info: isStringRecord(info) ? { ...EMPTY_INFO, ...info } : EMPTY_INFO,
+      info: { appName: isStringRecord(info) ? (info["appName"] ?? "") : "" },
     };
   } catch {
     return { answers: {}, info: EMPTY_INFO };

@@ -37,7 +37,4 @@ export type Answers = Readonly<Record<string, string>>;
 
 export interface AppInfo {
   readonly appName: string;
-  readonly appUrl: string;
-  readonly teacher: string;
-  readonly subject: string;
 }

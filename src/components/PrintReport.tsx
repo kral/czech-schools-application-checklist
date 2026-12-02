@@ -15,9 +15,6 @@ function PrintMeta({
 }): ReactElement {
   const rows: readonly (readonly [string, string])[] = [
     ["Aplikace", info.appName],
-    ["Odkaz", info.appUrl],
-    ["Vyplnil(a)", info.teacher],
-    ["Předmět / třída", info.subject],
     ["Datum vyhodnocení", date],
   ];
   return (
