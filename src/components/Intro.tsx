@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import { HeroArt } from "./HeroArt.tsx";
+import { PrivacyNote } from "./PrivacyNote.tsx";
 import { Semaphore } from "./Semaphore.tsx";
 import { Typeset } from "./Typeset.tsx";
 
@@ -23,10 +24,10 @@ export function Intro(): ReactElement {
         </p>
         <p className="small">
           Když odpověď neznáte, zvolte „Nevím“, pokud ji otázka nabízí. U každé otázky najdete
-          vysvětlení a odkazy na zákony. Odpovědi se průběžně ukládají jen ve vašem prohlížeči,
-          takže se k nim můžete vrátit.
+          vysvětlení a odkazy na zákony.
         </p>
       </Typeset>
+      <PrivacyNote />
       <HeroArt />
     </header>
   );

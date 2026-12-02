@@ -5,3 +5,4 @@
 - Komponenty mají jen pojmenované exporty a explicitní návratový typ `ReactElement`.
 - Texty pro učitele jsou česky, krátké a bez právnického žargonu. Každá otázka musí citovat konkrétní ustanovení předpisu s odkazem na e-Sbírku nebo EUR-Lex.
 - Při změně právních textů aktualizujte `LEGAL_AS_OF` v `src/config.ts`.
+- Soukromí: aplikace nic neukládá (žádné `localStorage`, cookies, IndexedDB) a nic neodesílá (žádné `fetch`, analytika, zdroje z cizích domén). Hlídá to oxlint a CSP ve `vercel.json`; ty se nezmírňují. Hlavičky se mění jen v `src/privacy.ts` a `vercel.json` současně.

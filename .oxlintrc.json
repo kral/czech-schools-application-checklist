@@ -19,8 +19,12 @@
   },
   "rules": {
     "react/react-in-jsx-scope": "off",
-    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
-
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
     "eslint/curly": "error",
     "eslint/eqeqeq": "error",
     "eslint/no-alert": "error",
@@ -41,7 +45,80 @@
     "typescript/explicit-module-boundary-types": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
-    "unicorn/prefer-query-selector": "error"
+    "unicorn/prefer-query-selector": "error",
+    "eslint/no-restricted-globals": [
+      "error",
+      {
+        "name": "localStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "sessionStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "indexedDB",
+        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "caches",
+        "message": "Checklist nic neukl\u00e1d\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      },
+      {
+        "name": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1 (viz src/privacy.ts)."
+      }
+    ],
+    "eslint/no-restricted-properties": [
+      "error",
+      {
+        "object": "globalThis",
+        "property": "localStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1."
+      },
+      {
+        "object": "globalThis",
+        "property": "sessionStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1."
+      },
+      {
+        "object": "globalThis",
+        "property": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "localStorage",
+        "message": "Checklist nic neukl\u00e1d\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "navigator",
+        "property": "sendBeacon",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "document",
+        "property": "cookie",
+        "message": "Checklist nepou\u017e\u00edv\u00e1 cookies."
+      }
+    ]
   },
   "overrides": [
     {

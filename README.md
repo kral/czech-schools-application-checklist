@@ -4,7 +4,15 @@ Jednoduchý webový checklist pro učitele základních a středních škol. Uč
 
 U každé otázky je accordion „Proč se ptáme a podle čeho“ s vysvětlením a citacemi předpisů (GDPR, zákon č. 110/2019 Sb., školský zákon, občanský zákoník, AI Act…). Stejné texty jsou i v PDF.
 
-Odpovědi zůstávají jen v prohlížeči (`localStorage`), nic se neodesílá.
+## Soukromí: nic se neukládá ani neodesílá
+
+Odpovědi existují jen v paměti otevřené stránky. Po zavření nebo obnovení zmizí; prohlížeč před odchodem s rozpracovanými odpověďmi upozorní. Žádné cookies, analytika ani zdroje z cizích serverů (písma jsou přibalená). Tvrzení jsou vynucená technicky:
+
+- **Content-Security-Policy** (`vercel.json`, stejná i ve `vite preview`): `connect-src 'none'`, `form-action 'none'`, `default-src 'none'`. Stránka tak nemůže nic odeslat ani načíst odjinud.
+- **oxlint** zakazuje `localStorage`, `sessionStorage`, `indexedDB`, `fetch`, `XMLHttpRequest`, `WebSocket`, `navigator.sendBeacon` a `document.cookie`.
+- **Test** hlídá, že `vercel.json` posílá přesně hlavičky ze `src/privacy.ts`.
+
+Texty ujištění pro učitele jsou v [`src/privacy.ts`](src/privacy.ts).
 
 ## Úprava otázek
 
