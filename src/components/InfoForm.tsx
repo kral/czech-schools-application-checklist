@@ -24,7 +24,7 @@ export function InfoForm({ info, onChange }: Props): ReactElement {
           type="text"
           name="appName"
           value={info.appName}
-          placeholder="např. Kahoot!"
+          placeholder="např. název kvízové aplikace"
           onChange={handleChange}
         />
       </label>

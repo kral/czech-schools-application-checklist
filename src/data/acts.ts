@@ -7,7 +7,7 @@ export const ACTS = {
   },
   aiAct: {
     short: "AI Act",
-    name: "Nařízení (EU) 2024/1689 (AI Act)",
+    name: "Nařízení (EU) 2024/1689 (AI Act), ve znění nařízení (EU) 2026/1744",
     url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
   },
   aiOmnibus: {
@@ -22,7 +22,7 @@ export const ACTS = {
   },
   skolskyZakon: {
     short: "školský zákon",
-    name: "Zákon č. 561/2004 Sb., školský zákon",
+    name: "Zákon č. 561/2004 Sb., o předškolním, základním, středním, vyšším odborném a jiném vzdělávání (školský zákon)",
     url: "https://e-sbirka.gov.cz/sb/2004/561",
   },
   obcanskyZakonik: {
@@ -32,12 +32,12 @@ export const ACTS = {
   },
   archivnictvi: {
     short: "zákon 499/2004 Sb.",
-    name: "Zákon č. 499/2004 Sb., o archivnictví a spisové službě",
+    name: "Zákon č. 499/2004 Sb., o archivnictví a spisové službě a o změně některých zákonů",
     url: "https://e-sbirka.gov.cz/sb/2004/499",
   },
   poradenstvi: {
     short: "vyhláška 72/2005 Sb.",
-    name: "Vyhláška č. 72/2005 Sb., o poskytování poradenských služeb",
+    name: "Vyhláška č. 72/2005 Sb., o poskytování poradenských služeb ve školách a školských poradenských zařízeních",
     url: "https://e-sbirka.gov.cz/sb/2005/72",
   },
 } as const;

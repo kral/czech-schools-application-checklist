@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import vercelJson from "../vercel.json";
-import { CONTENT_SECURITY_POLICY, PRIVACY_POINTS, SECURITY_HEADERS } from "./privacy.ts";
+import {
+  CONTENT_SECURITY_POLICY,
+  PRIVACY_POINTS,
+  PRIVACY_TITLE,
+  SECURITY_HEADERS,
+} from "./privacy.ts";
 
 interface VercelConfig {
   readonly headers: readonly {
@@ -36,8 +41,9 @@ describe("security headers", () => {
 describe("privacy copy", () => {
   it("promises no storage, no sending and no tracking", () => {
     const text = PRIVACY_POINTS.join(" ");
-    expect(text).toContain("nikam neodesílají");
-    expect(text).toContain("Po zavření karty je prohlížeč zahodí");
+    expect(PRIVACY_TITLE).toContain("nikam neodesílají");
+    expect(text).toContain("po jejím zavření zmizí");
+    expect(text).toContain("Začít znovu");
     expect(text).toContain("nepoužívá cookies");
   });
 });

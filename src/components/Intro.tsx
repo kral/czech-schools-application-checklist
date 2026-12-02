@@ -17,15 +17,14 @@ export function Intro(): ReactElement {
       </h1>
       <Typeset>
         <p>
-          Krátký checklist pro učitele základních a středních škol. Odpovězte na otázky o aplikaci,
-          kterou chcete se žáky používat. Zabere to 5 až 10 minut, mějte po ruce podmínky použití
-          aplikace. Na konci dostanete vyhodnocení a doporučení, které si uložíte do PDF a můžete
-          předat vedení školy nebo pověřenci pro ochranu osobních údajů (člověk, který má ve škole
-          na starosti GDPR).
+          Odpovězte na pár otázek o aplikaci, kterou chcete se žáky používat. Zabere to 5 až 10
+          minut, mějte po ruce podmínky použití aplikace. Na konci dostanete doporučení a PDF pro
+          vedení školy nebo pověřence pro ochranu osobních údajů (člověka, který škole radí s
+          ochranou osobních údajů).
         </p>
         <p className="small">
-          Když odpověď neznáte, zvolte „Nevím“, pokud ji otázka nabízí. U každé otázky najdete
-          vysvětlení a odkazy na zákony.
+          Když odpověď neznáte, zvolte „Nevím“. U každé otázky najdete vysvětlení a odkazy na
+          zákony.
         </p>
       </Typeset>
       <PrivacyNote />

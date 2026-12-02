@@ -97,6 +97,7 @@ describe("question data", () => {
     const optionIds = question.options.map((x) => x.id);
     expect(new Set(optionIds).size).toBe(optionIds.length);
     expect(question.options.some((x) => x.level === "ok")).toBe(true);
+    expect(question.options.find((x) => x.id === "unknown")?.level).toBe("warn");
 
     for (const option of question.options) {
       expect(option.label.trim()).not.toBe("");

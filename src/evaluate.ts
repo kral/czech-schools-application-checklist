@@ -98,8 +98,8 @@ interface Verdict {
 
 const VERDICT_TEXTS: Readonly<Record<Level, Verdict>> = {
   ok: {
-    title: "Nenašli jsme překážku",
-    text: "Podle vašich odpovědí nic nebrání použití ve výuce. Při změně podmínek nebo funkcí aplikace projděte checklist znovu.",
+    title: "Checklist nenašel překážku",
+    text: "V odpovědích na otázky tohoto checklistu se neobjevilo nic, co by použití ve výuce bránilo. Checklist ale neověřuje všechno: body níže musí posoudit vedení školy. Při změně podmínek nebo funkcí aplikace jej projděte znovu.",
   },
   warn: {
     title: "Před použitím se poraďte s vedením",

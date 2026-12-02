@@ -1,6 +1,6 @@
 # Smím tuhle aplikaci použít ve výuce?
 
-Jednoduchý webový checklist pro učitele základních a středních škol. Učitel odpoví na 11 otázek (u aplikací s AI na 3 další) o aplikaci třetí strany, kterou chce používat se žáky. Dostane vyhodnocení ve formě semaforu (zelená, oranžová, červená), konkrétní doporučení a PDF, které může předat vedení školy nebo pověřenci pro ochranu osobních údajů.
+Jednoduchý webový checklist pro učitele základních a středních škol. Učitel odpoví na 12 otázek (u aplikací s AI na 3 další) o aplikaci třetí strany, kterou chce používat se žáky. Dostane vyhodnocení ve formě semaforu (zelená, oranžová, červená), konkrétní doporučení a PDF, které může předat vedení školy nebo pověřenci pro ochranu osobních údajů.
 
 U každé otázky je accordion „Proč se ptáme a podle čeho“ s vysvětlením a citacemi předpisů (GDPR, zákon č. 110/2019 Sb., školský zákon, občanský zákoník, AI Act…). Stejné texty jsou i v PDF.
 
@@ -16,11 +16,11 @@ Texty ujištění pro učitele jsou v [`src/privacy.ts`](src/privacy.ts).
 
 ## Inspirace
 
-Projekt vychází z [app checkeru](https://aanpakibp.kennisnet.nl/?p=3446) nizozemské organizace [Kennisnet](https://www.kennisnet.nl/). Kennisnet je nezisková nadace financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT; není to úřad. Tento checklist je komunitní projekt, ne oficiální nástroj MŠMT.
+Projekt je inspirován [app checkerem](https://aanpakibp.kennisnet.nl/?p=3446) nizozemské organizace [Kennisnet](https://www.kennisnet.nl/). Kennisnet je nadace (stichting) financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT; není to úřad. Tento checklist je komunitní projekt, ne oficiální nástroj MŠMT.
 
 |               | Kennisnet app checker                                    | Tento checklist                                        |
 | ------------- | -------------------------------------------------------- | ------------------------------------------------------ |
-| Rozsah        | 6 otázek ve 3 částech                                    | 11 otázek, u AI 3 doplňující                           |
+| Rozsah        | 6 otázek ve 3 částech                                    | 12 otázek, u AI 3 doplňující                           |
 | Vyhodnocení   | v pořádku / možný rozpor s GDPR / ověřit, u každé otázky | totéž + celkový verdikt (semafor)                      |
 | Výstup        | přehled k vytištění                                      | PDF s doporučeními, vysvětlením a citacemi             |
 | Právní odkazy | obecně GDPR                                              | konkrétní ustanovení českých a unijních předpisů       |
@@ -72,5 +72,6 @@ Autor: [Jiří Král](https://www.linkedin.com/in/1jirikral). Návrhy, chyby a p
 
 - Kód: MIT, viz [LICENSE](LICENSE)
 - Texty checklistu: CC BY 4.0, viz [LICENSE-CONTENT.md](LICENSE-CONTENT.md)
+- Použité knihovny a písma: React (MIT), Bricolage Grotesque a Source Sans 3 (SIL OFL 1.1); texty licencí jsou v příslušných balíčcích v `node_modules`.
 
-Změny obsahu a verze checklistu: [CHANGELOG.md](CHANGELOG.md). Právní texty je potřeba revidovat aspoň dvakrát ročně a k 2. 12. 2027, kdy začnou platit povinnosti pro vysoce rizikovou AI.
+Změny obsahu a verze checklistu: [CHANGELOG.md](CHANGELOG.md). Právní texty je potřeba revidovat aspoň dvakrát ročně a k 2. 12. 2027, kdy se začnou uplatňovat povinnosti pro vysoce rizikové systémy AI podle přílohy III.

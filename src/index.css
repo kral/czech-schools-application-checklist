@@ -753,8 +753,37 @@ fieldset.question {
   line-height: 1.45;
 }
 
+.verdict > p.disclaimer,
 .disclaimer {
   font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.findings-title,
+.leadership h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  line-height: 1.25;
+}
+
+.leadership {
+  margin-top: 1.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+}
+
+.leadership ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+  font-size: var(--step--1);
+}
+
+.leadership li + li {
+  margin-top: 0.3rem;
+}
+
+.leadership .cite {
   color: var(--muted);
 }
 
@@ -829,7 +858,8 @@ button.primary:active {
 .legal {
   margin: 1.5rem 0;
   padding: 1rem 1.15rem;
-  border: 2px solid var(--line-strong);
+  background: var(--tint);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   font-size: var(--step--1);
   line-height: 1.5;
@@ -943,6 +973,13 @@ button.primary:active {
 }
 
 @media screen and (min-width: 40rem) {
+  .comparison,
+  .legal,
+  .site-footer .small,
+  .leadership ul {
+    font-size: 0.9375rem;
+  }
+
   :root {
     --card-pad: 1.75rem;
   }
@@ -1110,7 +1147,24 @@ button.primary:active {
     padding: 11pt 13pt;
     border: 1.5pt solid #000;
     border-radius: 8pt;
+  }
+
+  .print-verdict h2,
+  .print-verdict > p {
+    break-after: avoid;
+  }
+
+  /* Blok pro vedení a podpis drží pohromadě na jedné straně */
+  .print-leadership {
     break-inside: avoid;
+  }
+
+  .print-footer {
+    margin-top: 20pt;
+  }
+
+  .leadership {
+    display: none;
   }
 
   .print-verdict.verdict-ok,

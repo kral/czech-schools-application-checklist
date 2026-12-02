@@ -9,7 +9,9 @@ describe("disclaimer", () => {
   it.each([
     "Není to právní poradenství",
     "není schválením aplikace",
-    "neposkytuje žádné záruky",
+    "nezaručuje",
+    "zdarma jako obecnou informaci",
+    "ověřte si ho",
     "nenese odpovědnost",
     "na vlastní odpovědnost",
     "Není to ani oficiální materiál",
@@ -19,6 +21,7 @@ describe("disclaimer", () => {
 
   it("short version for the PDF keeps the key points", () => {
     expect(DISCLAIMER_SHORT).toContain(cz("není právní poradenství"));
+    expect(DISCLAIMER_SHORT).toContain(cz("bezplatná"));
     expect(DISCLAIMER_SHORT).toContain(cz("nenese odpovědnost"));
   });
 });

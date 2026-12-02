@@ -2,6 +2,7 @@ import { type ReactElement, useCallback, useState } from "react";
 
 import { RESULT_DISCLAIMER, VERDICT, type Evaluation } from "../evaluate.ts";
 import { type Progress, questionAnchor, remainingLabel } from "../progress.ts";
+import { LeadershipChecks } from "./LeadershipChecks.tsx";
 import { LevelBadge } from "./LevelBadge.tsx";
 import { RESULT_ID } from "./ProgressBar.tsx";
 import { Semaphore } from "./Semaphore.tsx";
@@ -19,6 +20,9 @@ function CompleteVerdict({
       <p>{VERDICT[evaluation.level].text}</p>
       <p className="disclaimer">{RESULT_DISCLAIMER}</p>
       {evaluation.findings.length === 0 ? null : (
+        <h3 className="findings-title">Body k řešení: {evaluation.findings.length}</h3>
+      )}
+      {evaluation.findings.length === 0 ? null : (
         <ul className="findings">
           {evaluation.findings.map(({ question, option }) => (
             <li key={question.id}>
@@ -31,6 +35,7 @@ function CompleteVerdict({
           ))}
         </ul>
       )}
+      <LeadershipChecks />
     </div>
   );
 }
@@ -130,8 +135,8 @@ export function ResultPanel({ evaluation, progress, onPrint, onReset }: Props): 
       </div>
       <Typeset>
         <p className="small">
-          PDF obsahuje odpovědi, doporučení, vysvětlení i citace předpisů. V dialogu tisku zvolte
-          „Uložit jako PDF“.
+          PDF obsahuje odpovědi, doporučení a citace předpisů, u bodů k řešení i vysvětlení. V
+          dialogu tisku zvolte „Uložit jako PDF“.
         </p>
       </Typeset>
     </section>

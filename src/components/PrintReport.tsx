@@ -188,20 +188,22 @@ export function PrintReport({ info, questions, answers, evaluation, date }: Prop
         <Semaphore show="all" className="brand-mark" />
         Checklist pro učitele
       </p>
-      <h1>Vyhodnocení aplikace pro použití ve výuce</h1>
+      <h1>Vyhodnocení odpovědí učitele k aplikaci</h1>
       <PrintMeta info={info} date={date} />
       <PrintVerdict evaluation={evaluation} />
       <h2>Všechny odpovědi</h2>
       <PrintAnswers questions={questions} answers={answers} />
-      <h2>Pro vedení školy a pověřence</h2>
-      <Typeset>
-        <p>
-          Tyto body učitel znát nemusí. Před schválením je ověřte u dodavatele nebo v dokumentaci
-          školy.
-        </p>
-      </Typeset>
-      <PrintLeadership />
-      <PrintSignOff />
+      <section className="print-leadership">
+        <h2>Pro vedení školy a pověřence</h2>
+        <Typeset>
+          <p>
+            Tyto body učitel znát nemusí. Před schválením je ověřte u dodavatele nebo v dokumentaci
+            školy.
+          </p>
+        </Typeset>
+        <PrintLeadership />
+        <PrintSignOff />
+      </section>
       <h2>Citované předpisy</h2>
       <PrintSources questions={questions} />
       <Typeset>

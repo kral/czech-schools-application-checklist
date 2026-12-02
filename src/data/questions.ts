@@ -7,7 +7,7 @@ function ref(act: ActKey, provision: string): LegalRef {
 }
 
 const ASK_LEADERSHIP =
-  "Než aplikaci použijete, poraďte se s vedením školy nebo s pověřencem pro ochranu osobních údajů.";
+  "Zjistěte to u vedení školy nebo u pověřence pro ochranu osobních údajů, než aplikaci použijete.";
 
 /** „Nevím“ je vždy „Ověřit“: nevědomost nesmí vést k zelené ani k tipování „Ne“. */
 function unknown(advice: string = ASK_LEADERSHIP): AnswerOption {
@@ -40,10 +40,15 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown(),
     ],
     explanation: [
-      "Za osobní údaje žáků odpovídá škola jako správce, ne jednotlivý učitel. Dodavatel aplikace má být v roli zpracovatele a škola s ním musí mít smlouvu o zpracování osobních údajů.",
+      "Za osobní údaje žáků odpovídá škola jako správce. Učitel s nimi pracuje podle jejích pokynů; když aplikaci zavede bez vědomí školy, může se odpovědnosti vystavit i sám. Dodavatel aplikace má být v roli zpracovatele a škola s ním musí mít smlouvu o zpracování osobních údajů.",
       "Obchodní podmínky, které odkliknete při registraci, takovou smlouvu nenahrazují. Proto je dobré, aby aplikace měla školní nebo vzdělávací verzi a schválil ji ředitel.",
     ],
-    refs: [ref("gdpr", "čl. 24"), ref("gdpr", "čl. 28 odst. 1 a 3"), ref("gdpr", "čl. 30")],
+    refs: [
+      ref("gdpr", "čl. 24"),
+      ref("gdpr", "čl. 28 odst. 1 a 3"),
+      ref("gdpr", "čl. 29"),
+      ref("gdpr", "čl. 30"),
+    ],
   },
   {
     id: "login",
@@ -63,7 +68,7 @@ const QUESTION_TEXTS: readonly Question[] = [
       },
       {
         id: "private",
-        label: "Vlastním e-mailem nebo soukromým účtem (Google, Apple, Facebook…)",
+        label: "Žák si zakládá účet sám, například svým e-mailem nebo účtem Google či Apple",
         level: "warn",
         advice:
           "Zkuste přihlášení přes školní účet. Soukromé účty škola nespravuje a data žáků se pak propojují s jejich soukromým profilem.",
@@ -103,27 +108,28 @@ const QUESTION_TEXTS: readonly Question[] = [
       {
         id: "sensitive",
         label:
-          "Zdravotní údaje, údaje o speciálních vzdělávacích potřebách nebo biometrii (obličej, otisk)",
+          "Údaje o zdraví nebo o speciálních vzdělávacích potřebách, rozpoznávání obličeje či otisku prstu, případně jiné citlivé údaje (například náboženství nebo etnický původ)",
         level: "stop",
         advice:
-          "Takovou aplikaci bez posouzení pověřencem nepoužívejte. Jde o zvlášť chráněné údaje.",
+          "Takovou aplikaci bez posouzení pověřencem nepoužívejte. Jde zpravidla o zvlášť chráněné údaje.",
       },
       unknown("Projděte registraci nebo nastavení aplikace a zjistěte, na co se ptá."),
     ],
     explanation: [
       "Škola smí zpracovávat jen údaje, které pro daný účel opravdu potřebuje (minimalizace údajů). Do aplikací se nevkládají údaje ze školní matriky nad nutnou míru.",
-      "Zdravotní údaje, údaje o podpůrných opatřeních a biometrie jsou zvláštní kategorie osobních údajů. Jejich zpracování je bez výslovného právního důvodu zakázané.",
+      "Údaje o zdraví a biometrické údaje, podle kterých se člověk jednoznačně rozpoznává, patří mezi zvláštní kategorie osobních údajů. Údaje o speciálních vzdělávacích potřebách a podpůrných opatřeních mezi ně patří, když vypovídají o zdraví žáka, což bývá často. Zvláštní kategorie se smějí zpracovávat jen na základě některé z výjimek, které GDPR stanoví.",
     ],
     refs: [
       ref("gdpr", "čl. 5 odst. 1 písm. c)"),
-      ref("gdpr", "čl. 9"),
+      ref("gdpr", "čl. 4 body 14 a 15"),
+      ref("gdpr", "čl. 9 odst. 1 a 2"),
       ref("skolskyZakon", "§ 28"),
     ],
   },
   {
     id: "age",
-    text: "Splňují všichni žáci věkové podmínky aplikace?",
-    hint: "Hledejte v podmínkách použití minimální věk („13+“, „16 let“) a také, zda do 18 let vyžadují souhlas rodičů.",
+    text: "Splňují všichni žáci minimální věk, který aplikace uvádí v podmínkách?",
+    hint: "V podmínkách použití (anglicky Terms of Service) hledejte slova „age“, „13“, „16“ nebo „children“.",
     options: [
       { id: "yes", label: "Ano", level: "ok", advice: OK },
       {
@@ -131,15 +137,42 @@ const QUESTION_TEXTS: readonly Question[] = [
         label: "Ne",
         level: "stop",
         advice:
-          "S mladšími žáky aplikaci nepoužívejte, pokud nemá školní verzi, ve které věkový limit neplatí.",
+          "S mladšími žáky aplikaci nepoužívejte, pokud nemá školní verzi, ve které věkový limit neplatí. Zeptejte se vedení nebo ICT koordinátora.",
       },
-      unknown("Najděte věkové podmínky v podmínkách aplikace, než ji žákům zadáte."),
+      unknown("Najděte věkový limit v podmínkách aplikace, nebo se zeptejte ICT koordinátora."),
     ],
     explanation: [
-      "Mnoho aplikací pro veřejnost zakazuje používání dětem do 13 nebo 16 let, jiné do 18 let vyžadují souhlas rodičů. Když je žáci použijí na pokyn školy, porušují podmínky služby a odpovědnost může nést škola.",
-      "V Česku může dítě samo souhlasit se zpracováním údajů online službou až od 15 let. Když aplikaci zadává škola, souhlas žáka obvykle nestačí a není ani vhodným důvodem zpracování, proto ji má schválit vedení.",
+      "Mnoho aplikací pro veřejnost zakazuje používání dětem do 13 nebo 16 let. Když je žáci použijí na pokyn školy, porušují podmínky služby a odpovědnost může nést škola.",
+      "Nezletilý může sám právně jednat jen přiměřeně svému věku a rozumové vyspělosti, takže podmínky služby za něj obvykle nemůže platně přijmout.",
     ],
-    refs: [ref("gdpr", "čl. 8"), ref("zou", "§ 7"), ref("obcanskyZakonik", "§ 31")],
+    refs: [ref("obcanskyZakonik", "§ 31"), ref("gdpr", "čl. 8 odst. 1")],
+  },
+  {
+    id: "parentalConsent",
+    text: "Vyžaduje aplikace u žáků do 18 let souhlas rodičů (zákonných zástupců)?",
+    hint: "Také v podmínkách použití, často pod slovy „parental consent“ nebo „under 18“.",
+    options: [
+      { id: "no", label: "Ne", level: "ok", advice: OK },
+      {
+        id: "yesHave",
+        label: "Ano a škola souhlas rodičů má",
+        level: "ok",
+        advice: "V pořádku. Souhlas musí jít kdykoli odvolat.",
+      },
+      {
+        id: "yesMissing",
+        label: "Ano a souhlas rodičů škola nemá",
+        level: "warn",
+        advice:
+          "Aplikaci zatím nezadávejte. Souhlas rodičů zajistí vedení školy; žák, jehož rodiče nesouhlasí, potřebuje rovnocennou náhradu.",
+      },
+      unknown("Najděte to v podmínkách aplikace, nebo se zeptejte vedení školy."),
+    ],
+    explanation: [
+      "V Česku může dítě samo souhlasit se zpracováním údajů online službou až od 15 let. Když aplikaci zadává škola, souhlas žáka obvykle nestačí a není ani vhodným důvodem zpracování, proto ji má schválit vedení.",
+      "Pokud dodavatel souhlas rodičů vyžaduje, musí být dobrovolný a odvolatelný a žák bez souhlasu nesmí být znevýhodněn.",
+    ],
+    refs: [ref("zou", "§ 7"), ref("gdpr", "čl. 7 odst. 3 a 4"), ref("gdpr", "čl. 8")],
   },
   {
     id: "ads",
@@ -159,12 +192,12 @@ const QUESTION_TEXTS: readonly Question[] = [
       "Reklama v aplikaci obvykle znamená, že dodavatel sbírá údaje o chování uživatelů a vytváří z nich profily. Děti si podle GDPR zaslouží zvláštní ochranu, hlavně u marketingu a profilování.",
       "Škola smí údaje žáků použít jen pro vzdělávání, ne pro jiné účely dodavatele.",
     ],
-    refs: [ref("gdpr", "čl. 5 odst. 1 písm. b)"), ref("gdpr", "recitál 38")],
+    refs: [ref("gdpr", "čl. 5 odst. 1 písm. b)"), ref("gdpr", "bod odůvodnění 38")],
   },
   {
     id: "contact",
     text: "Mohou žáci v aplikaci komunikovat s lidmi mimo třídu nebo školu?",
-    hint: "Chat, komentáře, veřejné profily nebo sdílení obsahu s kýmkoli.",
+    hint: "Chat, komentáře, veřejné profily žáků nebo zveřejňování jejich prací. Sdílení vašich materiálů se nepočítá.",
     options: [
       { id: "no", label: "Ne, jen se mnou a se spolužáky", level: "ok", advice: OK },
       {
@@ -182,11 +215,11 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown("Ověřte si nastavení soukromí, než aplikaci žákům zadáte."),
     ],
     explanation: [
-      "Škola musí dbát na bezpečnost žáků a předcházet rizikovému chování, včetně kyberšikany a kontaktu s cizími lidmi (grooming).",
+      "Škola zajišťuje bezpečnost žáků a má vytvářet podmínky pro předcházení rizikovému chování. K němu patří i kyberšikana a nebezpečný kontakt s cizími lidmi (grooming).",
       "Výchozí nastavení aplikace má být co nejpřísnější: profily žáků neveřejné, sdílení jen v rámci třídy nebo školy.",
     ],
     refs: [
-      ref("skolskyZakon", "§ 29 odst. 1"),
+      ref("skolskyZakon", "§ 29 odst. 1 a 2"),
       ref("poradenstvi", "§ 7"),
       ref("gdpr", "čl. 25 odst. 2"),
     ],
@@ -225,13 +258,19 @@ const QUESTION_TEXTS: readonly Question[] = [
         label: "Ano",
         level: "warn",
         advice:
-          "Ověřte u vedení, že škola má pro nahrávky žáků v této aplikaci souhlas rodičů nebo jiný právní důvod. Nahrávky nesdílejte mimo třídu a po skončení práce je smažte.",
+          "Ověřte u vedení, že škola má pro nahrávky žáků v této aplikaci souhlas rodičů (zákonných zástupců) nebo jiný právní důvod. Nahrávky nesdílejte mimo třídu a po skončení práce je smažte.",
       },
+      unknown("Zeptejte se vedení, zda škola má pro nahrávky žáků souhlas rodičů."),
     ],
     explanation: [
-      "Pořídit a šířit podobu, hlas nebo záznam ze soukromí člověka lze jen s jeho svolením, u dětí se svolením zákonného zástupce. Fotka nebo nahrávka žáka je zároveň osobní údaj, takže škola potřebuje i důvod zpracování podle GDPR.",
+      "Zachytit a šířit podobu člověka nebo pořídit záznam z jeho soukromí lze až na zákonné výjimky jen s jeho svolením; za dítě ho zpravidla dává zákonný zástupce. Chráněný je i hlas a jiné projevy osobní povahy.",
+      "Fotka nebo nahrávka žáka je zároveň osobní údaj, takže škola potřebuje i důvod zpracování podle GDPR.",
     ],
-    refs: [ref("obcanskyZakonik", "§ 84 až 86"), ref("gdpr", "čl. 6 odst. 1")],
+    refs: [
+      ref("obcanskyZakonik", "§ 81"),
+      ref("obcanskyZakonik", "§ 84 až 90"),
+      ref("gdpr", "čl. 6 odst. 1"),
+    ],
   },
   {
     id: "records",
@@ -244,17 +283,22 @@ const QUESTION_TEXTS: readonly Question[] = [
         label: "Ano",
         level: "warn",
         advice:
-          "Známky a školní záznamy patří do školního informačního systému. Aplikace třetí strany nesmí být jejich jediným úložištěm.",
+          "Známky a školní záznamy patří do informačního systému, který k tomu škola určila. Jiná aplikace nemá být jejich jediným úložištěm.",
       },
+      unknown("Zeptejte se vedení, kde škola vede známky a docházku."),
     ],
     explanation: [
-      "Klasifikaci, třídní knihu a další dokumentaci musí škola vést a uchovávat předepsaným způsobem. Když aplikace skončí nebo zruší účet, záznamy by se ztratily.",
+      "Třídní knihu, školní matriku s údaji o výsledcích vzdělávání a další dokumentaci musí škola vést a uchovávat předepsaným způsobem. Když aplikace skončí nebo zruší účet, záznamy by se ztratily.",
     ],
-    refs: [ref("skolskyZakon", "§ 28 odst. 1"), ref("archivnictvi", "§ 63 a násl.")],
+    refs: [
+      ref("skolskyZakon", "§ 28 odst. 1 a 2"),
+      ref("archivnictvi", "§ 63 odst. 2"),
+      ref("archivnictvi", "§ 68"),
+    ],
   },
   {
     id: "parents",
-    text: "Vědí rodiče (u zletilých žáků žáci sami), kterou aplikaci používáte a k čemu?",
+    text: "Vědí rodiče (zákonní zástupci, u zletilých žáků žáci sami), kterou aplikaci používáte a k čemu?",
     options: [
       { id: "yes", label: "Ano", level: "ok", advice: OK },
       {
@@ -262,7 +306,7 @@ const QUESTION_TEXTS: readonly Question[] = [
         label: "Ne",
         level: "warn",
         advice:
-          "Informujte rodiče: název aplikace, k čemu slouží, jaké údaje zpracovává a na koho se obrátit s dotazy.",
+          "Požádejte vedení, ať rodiče informuje: název aplikace, k čemu slouží, jaké údaje zpracovává a na koho se obrátit s dotazy.",
       },
       unknown("Zeptejte se vedení, zda škola rodiče o aplikaci informovala."),
     ],
@@ -281,16 +325,16 @@ const QUESTION_TEXTS: readonly Question[] = [
         id: "yes",
         label: "Ano",
         level: "ok",
-        advice: "Odpovězte prosím ještě na doplňující otázky k AI.",
+        advice: "Odpovězte prosím ještě na 3 doplňující otázky níže.",
       },
       unknown(
-        "Podívejte se na web aplikace nebo se zeptejte ICT koordinátora. AI funkce dnes má většina aplikací. Odpovězte i na doplňující otázky k AI.",
+        "Podívejte se na web aplikace nebo se zeptejte ICT koordinátora. AI funkce dnes má mnoho aplikací. Odpovězte i na 3 doplňující otázky níže.",
       ),
     ],
     explanation: [
       "Na AI nástroje platí stejná pravidla jako na jiné aplikace a navíc nařízení o umělé inteligenci (AI Act). Škola má učitele v práci s AI podporovat, například školením.",
     ],
-    refs: [ref("aiAct", "čl. 4"), ref("aiOmnibus", "čl. 1 (nové znění čl. 4)")],
+    refs: [ref("aiAct", "čl. 4"), ref("aiOmnibus", "čl. 1 bod 5 (nové znění čl. 4)")],
   },
   {
     id: "aiEmotion",
@@ -302,16 +346,18 @@ const QUESTION_TEXTS: readonly Question[] = [
         id: "yes",
         label: "Ano",
         level: "stop",
-        advice: "Nepoužívejte. Rozpoznávání emocí ve školách AI Act zakazuje.",
+        advice:
+          "Nepoužívejte bez posouzení pověřencem. Odvozování emocí žáků pomocí AI je ve školách zakázané, s úzkou výjimkou pro zdravotní a bezpečnostní účely.",
       },
       unknown(
-        "Zjistěte to dřív, než aplikaci použijete. Sledování emocí žáků je ve školách zakázané.",
+        "Zjistěte to dřív, než aplikaci použijete. Odvozování emocí žáků pomocí AI je ve školách až na úzké výjimky zakázané.",
       ),
     ],
     explanation: [
-      "Systémy AI, které odvozují emoce lidí ve vzdělávacích institucích, jsou od 2. 2. 2025 zakázané (s výjimkou zdravotních a bezpečnostních důvodů).",
+      "Uvádět na trh a používat systémy AI, které odvozují emoce lidí ve vzdělávacích institucích, je od 2. 2. 2025 zakázané. Výjimkou jsou systémy určené ke zdravotním nebo bezpečnostním účelům.",
+      "Zákaz míří na odvozování emocí z biometrických údajů (obličej, hlas, pohyby). Samotné sledování pozornosti pod něj spadat nemusí, vždy je ale důvodem k posouzení.",
     ],
-    refs: [ref("aiAct", "čl. 5 odst. 1 písm. f)")],
+    refs: [ref("aiAct", "čl. 5 odst. 1 písm. f)"), ref("aiAct", "čl. 3 bod 39")],
   },
   {
     id: "aiAssessment",
@@ -330,14 +376,15 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown(),
     ],
     explanation: [
-      "O hodnocení žáka rozhoduje učitel. Rozhodnutí s právními účinky nesmí vznikat jen automaticky, to platí podle GDPR už dnes.",
-      "AI pro hodnocení výsledků učení, určení úrovně vzdělávání nebo hlídání podvádění při testech může patřit mezi vysoce rizikové systémy. Povinnosti škol, které takovou AI používají (lidský dohled, používání podle návodu), platí od 2. 12. 2027.",
+      "O hodnocení žáka rozhoduje učitel. Rozhodnutí, které má pro žáka právní účinky nebo se ho podobně významně dotýká, nesmí až na výjimky vznikat jen automaticky; to platí podle GDPR už dnes.",
+      "AI pro hodnocení výsledků učení, určení úrovně vzdělávání nebo hlídání podvádění při testech může patřit mezi vysoce rizikové systémy. Povinnosti škol, které takovou AI používají jako tzv. zavádějící subjekt (lidský dohled, používání podle návodu), se začnou uplatňovat 2. 12. 2027; pro systémy uvedené na trh dříve platí přechodná pravidla.",
     ],
     refs: [
       ref("gdpr", "čl. 22"),
       ref("aiAct", "příloha III bod 3"),
       ref("aiAct", "čl. 26"),
-      ref("aiOmnibus", "odklad povinností pro přílohu III"),
+      ref("aiOmnibus", "čl. 1 bod 39 (čl. 111 odst. 2)"),
+      ref("aiOmnibus", "čl. 1 bod 40 (čl. 113 písm. c) bod i))"),
       ref("skolskyZakon", "§ 51 a 52 (ZŠ), § 69 (SŠ)"),
     ],
   },

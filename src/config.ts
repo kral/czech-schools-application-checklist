@@ -14,3 +14,9 @@ export const AUTHOR = {
 } as const;
 
 export const ISSUES_URL = `${REPO_URL}/issues`;
+
+/**
+ * Kontaktní formulář správce (Google Forms), odkaz mimo web. Odkazem se jen přejde na jinou
+ * stránku, nic se neodesílá. Před zveřejněním doplňte; do té doby se odkaz nezobrazí.
+ */
+export const CONTACT_FORM_URL: string = "";

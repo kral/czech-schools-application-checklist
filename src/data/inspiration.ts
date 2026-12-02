@@ -5,7 +5,7 @@ export const INSPIRATION = {
   organization: "Kennisnet",
   organizationUrl: "https://www.kennisnet.nl/",
   intro:
-    "Inspirací byl app checker nizozemské organizace Kennisnet. Kennisnet je nezisková nadace, kterou financuje nizozemské ministerstvo školství (OCW) a která školám pomáhá s ICT. Nejde tedy o úřad, ale o veřejnou organizaci. Tento checklist je naproti tomu otevřený komunitní projekt, není to oficiální nástroj MŠMT.",
+    "Inspirací byl app checker nizozemské organizace Kennisnet. Kennisnet je nadace (stichting) financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT. Nejde o úřad. Tento checklist je otevřený komunitní projekt, není to oficiální nástroj MŠMT. Srovnání podle stavu k 2. 12. 2026.",
 } as const;
 
 export interface ComparisonRow {
@@ -17,13 +17,13 @@ export interface ComparisonRow {
 export const COMPARISON: readonly ComparisonRow[] = [
   {
     topic: "Kdo za ním stojí",
-    kennisnet: "Kennisnet, veřejná nadace financovaná ministerstvem školství",
+    kennisnet: "Kennisnet, nadace financovaná nizozemským ministerstvem školství",
     ours: "Otevřený komunitní projekt",
   },
   {
     topic: "Rozsah",
     kennisnet: "6 otázek ve 3 částech: orientace, osobní údaje, ukládání dat a přístupy",
-    ours: "11 otázek, u aplikací s AI 3 doplňující",
+    ours: "12 otázek, u aplikací s AI 3 doplňující",
   },
   {
     topic: "Vyhodnocení",
