@@ -11,16 +11,20 @@ export function Intro(): ReactElement {
         <Semaphore show="all" className="brand-mark" />
         Checklist pro učitele
       </p>
-      <h1>Smím tuhle aplikaci použít ve výuce?</h1>
+      <h1 id="top" tabIndex={-1}>
+        Smím tuhle aplikaci použít ve výuce?
+      </h1>
       <Typeset>
         <p>
           Krátký checklist pro učitele základních a středních škol. Odpovězte na otázky o aplikaci,
-          kterou chcete se žáky používat. Dostanete vyhodnocení a doporučení, které si uložíte do
-          PDF a můžete předat vedení školy.
+          kterou chcete se žáky používat. Zabere to asi 5 minut. Na konci dostanete vyhodnocení a
+          doporučení, které si uložíte do PDF a můžete předat vedení školy nebo pověřenci pro
+          ochranu osobních údajů (člověk, který má ve škole na starosti GDPR).
         </p>
         <p className="small">
-          U každé otázky najdete vysvětlení a odkazy na zákony. Odpovědi zůstávají jen ve vašem
-          prohlížeči.
+          Když odpověď neznáte, zvolte „Nevím“, pokud ji otázka nabízí. U každé otázky najdete
+          vysvětlení a odkazy na zákony. Odpovědi se průběžně ukládají jen ve vašem prohlížeči,
+          takže se k nim můžete vrátit.
         </p>
       </Typeset>
       <HeroArt />

@@ -7,7 +7,7 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/evaluate.ts", "src/typography.ts", "src/data/**"],
+      include: ["src/evaluate.ts", "src/progress.ts", "src/typography.ts", "src/data/**"],
       thresholds: { lines: 100, functions: 100, branches: 100, statements: 100 },
     },
   },

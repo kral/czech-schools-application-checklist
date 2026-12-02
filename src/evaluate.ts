@@ -88,7 +88,7 @@ const VERDICT_TEXTS: Readonly<Record<Level, Verdict>> = {
   },
   stop: {
     title: "Aplikaci zatím nepoužívejte",
-    text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na rozpor s předpisy. Vyřešte nejdřív body označené červeně.",
+    text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na rozpor s předpisy. Vyřešte nejdřív body označené „Riziko“.",
   },
 };
 

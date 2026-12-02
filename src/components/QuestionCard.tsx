@@ -2,6 +2,7 @@ import { type ChangeEvent, type ReactElement, useCallback } from "react";
 
 import { selectedOption } from "../evaluate.ts";
 import type { AnswerOption, Answers, Question } from "../model.ts";
+import { questionAnchor } from "../progress.ts";
 import { LevelBadge } from "./LevelBadge.tsx";
 import { WhyAccordion } from "./WhyAccordion.tsx";
 
@@ -54,6 +55,7 @@ export function QuestionCard({ number, question, answers, onAnswer }: Props): Re
   return (
     <fieldset
       className="card question"
+      id={questionAnchor(question.id)}
       aria-describedby={question.hint === undefined ? undefined : hintId}
     >
       <legend>
