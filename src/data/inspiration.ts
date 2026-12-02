@@ -18,8 +18,8 @@ export interface RelatedTool {
 /** Současné nástroje Kennisnetu pro školy, které na app checker tematicky navazují. */
 export const RELATED_TOOLS: readonly RelatedTool[] = [
   {
-    name: "KennisnetWijzer: Applicatielandschap in kaart",
-    url: "https://www.kennisnet.nl/wijzer/",
+    name: "Applicatielandschap in kaart",
+    url: "https://www.kennisnet.nl/tools/applicatielandschap-in-kaart/",
     description:
       "evidence aplikací školy: které aplikace se používají, na kterých školách a k čemu. Slouží vedení a správcům ICT jako podklad pro posouzení rizik pro soukromí a bezpečnost.",
   },

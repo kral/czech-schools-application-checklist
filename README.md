@@ -19,7 +19,7 @@ Webový checklist pro učitele základních a středních škol. Pomůže rozhod
 
 ## Inspirace
 
-Checklist vychází z [app checkeru](https://web.archive.org/web/20250319054253/https://aanpakibp.kennisnet.nl/appchecker/) (archivní kopie, původní stránka už neběží) nizozemské nadace [Kennisnet](https://www.kennisnet.nl/), která školám pomáhá s ICT. Dnes Kennisnet nabízí spíš nástroje pro vedení a správce ICT, například [KennisnetWijzer: Applicatielandschap in kaart](https://www.kennisnet.nl/wijzer/) (evidence aplikací školy) a referenční architekturu [FORA](https://fora.wikixl.nl/index.php/Hoofdpagina). Kennisnet se na tomto projektu nepodílí. Oproti němu má checklist víc otázek (věk, kontakt s cizími lidmi, fotky, školní dokumentace, AI), celkový verdikt a konkrétní citace českých a unijních předpisů. Podrobné srovnání je na webu.
+Checklist vychází z [app checkeru](https://web.archive.org/web/20250319054253/https://aanpakibp.kennisnet.nl/appchecker/) (archivní kopie, původní stránka už neběží) nizozemské nadace [Kennisnet](https://www.kennisnet.nl/), která školám pomáhá s ICT. Dnes Kennisnet nabízí spíš nástroje pro vedení a správce ICT, například [Applicatielandschap in kaart](https://www.kennisnet.nl/tools/applicatielandschap-in-kaart/) (evidence aplikací školy) a referenční architekturu [FORA](https://fora.wikixl.nl/index.php/Hoofdpagina). Kennisnet se na tomto projektu nepodílí. Oproti němu má checklist víc otázek (věk, kontakt s cizími lidmi, fotky, školní dokumentace, AI), celkový verdikt a konkrétní citace českých a unijních předpisů. Podrobné srovnání je na webu.
 
 ## Jak přispět
 
