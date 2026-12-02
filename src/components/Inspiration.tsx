@@ -1,7 +1,26 @@
 import type { ReactElement } from "react";
 
-import { COMPARISON, INSPIRATION } from "../data/inspiration.ts";
+import { COMPARISON, INSPIRATION, RELATED_TOOLS } from "../data/inspiration.ts";
 import { cz } from "../typography.ts";
+
+function RelatedTools(): ReactElement {
+  return (
+    <>
+      <h3 className="related-title">{cz("Současné nástroje Kennisnetu")}</h3>
+      <ul className="related-tools">
+        {RELATED_TOOLS.map((tool) => (
+          <li key={tool.url}>
+            <a href={tool.url} target="_blank" rel="noreferrer">
+              {tool.name}
+              <span className="visually-hidden"> (otevře se v novém okně)</span>
+            </a>
+            : {cz(tool.description)}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 export function Inspiration(): ReactElement {
   return (
@@ -10,7 +29,7 @@ export function Inspiration(): ReactElement {
       <p>{cz(INSPIRATION.intro)}</p>
       <p>
         <a href={INSPIRATION.url} target="_blank" rel="noreferrer">
-          {INSPIRATION.name}
+          {INSPIRATION.name} (archiv)
           <span className="visually-hidden"> (otevře se v novém okně)</span>
         </a>
         {" · "}
@@ -19,6 +38,7 @@ export function Inspiration(): ReactElement {
           <span className="visually-hidden"> (otevře se v novém okně)</span>
         </a>
       </p>
+      <RelatedTools />
 
       <table className="comparison">
         <thead>

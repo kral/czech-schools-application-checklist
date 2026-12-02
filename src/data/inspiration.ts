@@ -1,12 +1,35 @@
 /** Srovnání s nizozemským projektem, ze kterého checklist vychází. Ověřeno k LEGAL_AS_OF. */
 export const INSPIRATION = {
   name: "Kennisnet app checker",
-  url: "https://aanpakibp.kennisnet.nl/?p=3446",
+  /** Původní stránka (aanpakibp.kennisnet.nl/appchecker/) už neběží, odkaz vede na archivní kopii. */
+  url: "https://web.archive.org/web/20250319054253/https://aanpakibp.kennisnet.nl/appchecker/",
   organization: "Kennisnet",
   organizationUrl: "https://www.kennisnet.nl/",
   intro:
-    "Inspirací byl app checker nizozemské organizace Kennisnet. Kennisnet je nadace (stichting) financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT. Nejde o úřad a na tomto checklistu se nepodílel. Tento checklist je otevřený komunitní projekt, není to oficiální nástroj MŠMT. Srovnání podle stavu k 2. 12. 2026.",
+    "Inspirací byl app checker nizozemské organizace Kennisnet. Kennisnet je nadace (stichting) financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT. Nejde o úřad a na tomto checklistu se nepodílel. Tento checklist je otevřený komunitní projekt, není to oficiální nástroj MŠMT. Původní stránka app checkeru už není dostupná, odkaz vede na její archivní kopii z 19. 3. 2025. Srovnání vychází z této verze. Kennisnet dnes školám nabízí hlavně nástroje pro vedení a správce ICT, ne kvíz pro jednotlivé učitele.",
 } as const;
+
+export interface RelatedTool {
+  readonly name: string;
+  readonly url: string;
+  readonly description: string;
+}
+
+/** Současné nástroje Kennisnetu pro školy, které na app checker tematicky navazují. */
+export const RELATED_TOOLS: readonly RelatedTool[] = [
+  {
+    name: "KennisnetWijzer: Applicatielandschap in kaart",
+    url: "https://www.kennisnet.nl/wijzer/",
+    description:
+      "evidence aplikací školy: které aplikace se používají, na kterých školách a k čemu. Slouží vedení a správcům ICT jako podklad pro posouzení rizik pro soukromí a bezpečnost.",
+  },
+  {
+    name: "FORA (Funderend Onderwijs Referentie Architectuur)",
+    url: "https://fora.wikixl.nl/index.php/Hoofdpagina",
+    description:
+      "referenční architektura pro nizozemské základní a střední školy. Pomáhá zmapovat procesy, informace a aplikace a propojit správu informací s ochranou soukromí a bezpečností.",
+  },
+];
 
 export interface ComparisonRow {
   readonly topic: string;

@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { COMPARISON, INSPIRATION } from "./inspiration.ts";
+import { COMPARISON, INSPIRATION, RELATED_TOOLS } from "./inspiration.ts";
 
 describe("inspiration", () => {
-  it("links to the original project over https", () => {
-    expect(INSPIRATION.url).toMatch(/^https:\/\/aanpakibp\.kennisnet\.nl\//u);
+  it("links to the archived original project over https", () => {
+    expect(INSPIRATION.url).toMatch(
+      /^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/aanpakibp\.kennisnet\.nl\//u,
+    );
     expect(INSPIRATION.organizationUrl).toMatch(/^https:\/\/www\.kennisnet\.nl\//u);
   });
 
@@ -16,6 +18,11 @@ describe("inspiration", () => {
     expect(row.topic.trim()).not.toBe("");
     expect(row.kennisnet.trim()).not.toBe("");
     expect(row.ours.trim()).not.toBe("");
+  });
+
+  it.each(RELATED_TOOLS)("related tool $name links over https and is described", (tool) => {
+    expect(tool.url).toMatch(/^https:\/\//u);
+    expect(tool.description.trim()).not.toBe("");
   });
 
   it("has unique topics", () => {
