@@ -5,6 +5,8 @@ import { type Evaluation, VERDICT, selectedOption } from "../evaluate.ts";
 import type { Answers, AppInfo, Question } from "../model.ts";
 import { LegalRefs } from "./LegalRefs.tsx";
 import { LevelBadge } from "./LevelBadge.tsx";
+import { Semaphore } from "./Semaphore.tsx";
+import { Typeset } from "./Typeset.tsx";
 
 function PrintMeta({
   info,
@@ -35,6 +37,7 @@ function PrintVerdict({ evaluation }: { readonly evaluation: Evaluation }): Reac
   if (!evaluation.complete) {
     return (
       <div className="print-verdict verdict-incomplete">
+        <Semaphore show="none" className="verdict-semaphore" />
         <h2>Checklist není vyplněný celý</h2>
         <p>Nezodpovězené otázky: {evaluation.missing.length}. Vyhodnocení proto není úplné.</p>
       </div>
@@ -42,6 +45,7 @@ function PrintVerdict({ evaluation }: { readonly evaluation: Evaluation }): Reac
   }
   return (
     <div className={`print-verdict verdict-${evaluation.level}`}>
+      <Semaphore show={evaluation.level} className="verdict-semaphore" />
       <h2>{VERDICT[evaluation.level].title}</h2>
       <p>{VERDICT[evaluation.level].text}</p>
       {evaluation.findings.length === 0 ? null : (
@@ -68,7 +72,7 @@ function PrintQuestion({ number, question, answers }: QuestionProps): ReactEleme
   return (
     <article className="print-question">
       <h3>
-        {number}. {question.text}
+        <span className="question-number">{number}.</span> {question.text}
       </h3>
       <p className="print-answer">
         <strong>Odpověď:</strong> {option?.label ?? "nevyplněno"}{" "}
@@ -102,6 +106,10 @@ interface Props {
 export function PrintReport({ info, questions, answers, evaluation, date }: Props): ReactElement {
   return (
     <section className="print-report" aria-hidden="true">
+      <p className="brand">
+        <Semaphore show="all" className="brand-mark" />
+        Checklist pro učitele
+      </p>
       <h1>Vyhodnocení aplikace pro použití ve výuce</h1>
       <PrintMeta info={info} date={date} />
       <PrintVerdict evaluation={evaluation} />
@@ -109,10 +117,12 @@ export function PrintReport({ info, questions, answers, evaluation, date }: Prop
       {questions.map((question, index) => (
         <PrintQuestion key={question.id} number={index + 1} question={question} answers={answers} />
       ))}
-      <p className="print-footer">
-        Právní stav ke dni {LEGAL_AS_OF}. Vyhodnocení je orientační pomůcka pro učitele a
-        nenahrazuje posouzení pověřencem pro ochranu osobních údajů ani právní poradenství.
-      </p>
+      <Typeset>
+        <p className="print-footer">
+          Právní stav ke dni {LEGAL_AS_OF}. Vyhodnocení je orientační pomůcka pro učitele a
+          nenahrazuje posouzení pověřencem pro ochranu osobních údajů ani právní poradenství.
+        </p>
+      </Typeset>
     </section>
   );
 }

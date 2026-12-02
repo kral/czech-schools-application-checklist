@@ -1,4 +1,5 @@
 import type { LegalRef, Question } from "../model.ts";
+import { czQuestion } from "../typography.ts";
 import { ACTS, type ActKey } from "./acts.ts";
 
 function ref(act: ActKey, provision: string): LegalRef {
@@ -7,7 +8,7 @@ function ref(act: ActKey, provision: string): LegalRef {
 
 const ASK_LEADERSHIP = "Než aplikaci použijete, poraďte se s vedením školy nebo s pověřencem.";
 
-export const QUESTIONS: readonly Question[] = [
+const QUESTION_TEXTS: readonly Question[] = [
   {
     id: "approval",
     text: "Schválilo vedení školy používání této aplikace?",
@@ -350,3 +351,8 @@ export const QUESTIONS: readonly Question[] = [
     refs: [ref("gdpr", "čl. 5 odst. 1 písm. b) a f)"), ref("gdpr", "čl. 28 odst. 3 písm. a)")],
   },
 ];
+
+/** Otázky s českou typografií (nezlomitelné mezery), viz `cz` v `typography.ts`. */
+export const QUESTIONS: readonly Question[] = QUESTION_TEXTS.map((question) =>
+  czQuestion(question),
+);

@@ -1,4 +1,5 @@
 import type { AnswerOption, Answers, Level, Question } from "./model.ts";
+import { cz } from "./typography.ts";
 
 const SEVERITY: Readonly<Record<Level, number>> = { ok: 0, warn: 1, stop: 2 };
 
@@ -71,7 +72,12 @@ export function evaluate(questions: readonly Question[], answers: Answers): Eval
   };
 }
 
-export const VERDICT: Readonly<Record<Level, { readonly title: string; readonly text: string }>> = {
+interface Verdict {
+  readonly title: string;
+  readonly text: string;
+}
+
+const VERDICT_TEXTS: Readonly<Record<Level, Verdict>> = {
   ok: {
     title: "Aplikaci můžete použít",
     text: "Podle vašich odpovědí nic nebrání používání ve výuce. Při změně podmínek nebo funkcí aplikace projděte checklist znovu.",
@@ -84,4 +90,14 @@ export const VERDICT: Readonly<Record<Level, { readonly title: string; readonly 
     title: "Aplikaci zatím nepoužívejte",
     text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na rozpor s předpisy. Vyřešte nejdřív body označené červeně.",
   },
+};
+
+function czVerdict(verdict: Verdict): Verdict {
+  return { title: cz(verdict.title), text: cz(verdict.text) };
+}
+
+export const VERDICT: Readonly<Record<Level, Verdict>> = {
+  ok: czVerdict(VERDICT_TEXTS.ok),
+  warn: czVerdict(VERDICT_TEXTS.warn),
+  stop: czVerdict(VERDICT_TEXTS.stop),
 };

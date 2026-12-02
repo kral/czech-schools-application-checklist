@@ -3,10 +3,12 @@ import type { ReactElement } from "react";
 import { LEGAL_AS_OF, REPO_URL } from "../config.ts";
 import { ACTS } from "../data/acts.ts";
 import type { LegalRef } from "../model.ts";
+import { cz } from "../typography.ts";
 import { LegalRefs } from "./LegalRefs.tsx";
+import { Typeset } from "./Typeset.tsx";
 
 const ALL_ACTS: readonly LegalRef[] = Object.values(ACTS).map((act) => ({
-  act: act.name,
+  act: cz(act.name),
   provision: "úplné znění",
   url: act.url,
 }));
@@ -18,15 +20,17 @@ export function SiteFooter(): ReactElement {
         <summary>Použité předpisy</summary>
         <LegalRefs refs={ALL_ACTS} />
       </details>
-      <p className="small">
-        Právní stav ke dni {LEGAL_AS_OF}. Checklist je orientační pomůcka a nenahrazuje posouzení
-        pověřencem pro ochranu osobních údajů ani právní poradenství. Na základní a střední školy se
-        nevztahuje zákon o kybernetické bezpečnosti (NIS2), hlavní povinnosti plynou z GDPR a
-        školského zákona.
-      </p>
-      <p className="small">
-        Otevřený projekt: <a href={REPO_URL}>zdrojový kód a připomínky na GitHubu</a>.
-      </p>
+      <Typeset>
+        <p className="small">
+          Právní stav ke dni {LEGAL_AS_OF}. Checklist je orientační pomůcka a nenahrazuje posouzení
+          pověřencem pro ochranu osobních údajů ani právní poradenství. Na základní a střední školy
+          se nevztahuje zákon o kybernetické bezpečnosti (NIS2), hlavní povinnosti plynou z GDPR a
+          školského zákona.
+        </p>
+        <p className="small">
+          Otevřený projekt: <a href={REPO_URL}>zdrojový kód a připomínky na GitHubu</a>.
+        </p>
+      </Typeset>
     </footer>
   );
 }

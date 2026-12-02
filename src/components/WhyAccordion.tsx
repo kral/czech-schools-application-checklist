@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 import type { Question } from "../model.ts";
 import { LegalRefs } from "./LegalRefs.tsx";
+import { Typeset } from "./Typeset.tsx";
 
 interface Props {
   readonly question: Question;
@@ -11,7 +12,9 @@ interface Props {
 export function WhyAccordion({ question }: Props): ReactElement {
   return (
     <details className="why">
-      <summary>Proč se ptáme a podle čeho</summary>
+      <summary>
+        <Typeset>Proč se ptáme a podle čeho</Typeset>
+      </summary>
       {question.explanation.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}

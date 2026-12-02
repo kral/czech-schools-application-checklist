@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import type { Level } from "../model.ts";
+import { LevelIcon } from "./LevelIcon.tsx";
 
 const LABEL: Readonly<Record<Level, string>> = {
   ok: "V pořádku",
@@ -13,5 +14,10 @@ interface Props {
 }
 
 export function LevelBadge({ level }: Props): ReactElement {
-  return <span className={`badge badge-${level}`}>{LABEL[level]}</span>;
+  return (
+    <span className={`badge badge-${level}`}>
+      <LevelIcon level={level} />
+      {LABEL[level]}
+    </span>
+  );
 }

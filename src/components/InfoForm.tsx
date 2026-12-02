@@ -19,7 +19,7 @@ export function InfoForm({ info, onChange }: Props): ReactElement {
   return (
     <section className="card">
       <label className="field">
-        <span>Název aplikace (nepovinné, objeví se v PDF)</span>
+        <span>Název aplikace (nepovinné, objeví se v&nbsp;PDF)</span>
         <input
           type="text"
           name="appName"
