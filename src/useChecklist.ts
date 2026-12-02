@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { QUESTIONS } from "./data/questions.ts";
 import { type Evaluation, evaluate, visibleQuestions } from "./evaluate.ts";
 import type { Answers, AppInfo, Question } from "./model.ts";
+import { type Progress, progress as computeProgress } from "./progress.ts";
 import { EMPTY_INFO, clearState, loadState, saveState } from "./storage.ts";
 
 export interface Checklist {
@@ -10,6 +11,7 @@ export interface Checklist {
   readonly info: AppInfo;
   readonly questions: readonly Question[];
   readonly evaluation: Evaluation;
+  readonly progress: Progress;
   readonly setInfo: (info: AppInfo) => void;
   readonly answer: (questionId: string, optionId: string) => void;
   readonly reset: () => void;
@@ -27,6 +29,7 @@ export function useChecklist(): Checklist {
 
   const questions = useMemo(() => visibleQuestions(QUESTIONS, answers), [answers]);
   const evaluation = useMemo(() => evaluate(QUESTIONS, answers), [answers]);
+  const progress = useMemo(() => computeProgress(QUESTIONS, answers), [answers]);
 
   const answer = useCallback((questionId: string, optionId: string): void => {
     setAnswers((previous) => ({ ...previous, [questionId]: optionId }));
@@ -38,5 +41,5 @@ export function useChecklist(): Checklist {
     setInfo(EMPTY_INFO);
   }, []);
 
-  return { answers, info, questions, evaluation, setInfo, answer, reset };
+  return { answers, info, questions, evaluation, progress, setInfo, answer, reset };
 }

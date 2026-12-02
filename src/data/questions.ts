@@ -5,7 +5,8 @@ function ref(act: ActKey, provision: string): LegalRef {
   return { act: ACTS[act].name, provision, url: ACTS[act].url };
 }
 
-const ASK_LEADERSHIP = "Než aplikaci použijete, poraďte se s vedením školy nebo s pověřencem.";
+const ASK_LEADERSHIP =
+  "Než aplikaci použijete, poraďte se s vedením školy nebo s pověřencem pro ochranu osobních údajů.";
 
 export const QUESTIONS: readonly Question[] = [
   {
@@ -212,7 +213,7 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     id: "media",
-    text: "Budou žáci do aplikace nahrávat fotky, videa nebo hlas svůj či spolužáků?",
+    text: "Budou žáci do aplikace nahrávat fotky, videa nebo zvukové nahrávky sebe či spolužáků?",
     options: [
       { id: "no", label: "Ne", level: "ok", advice: "V pořádku." },
       {
@@ -319,7 +320,7 @@ export const QUESTIONS: readonly Question[] = [
       },
     ],
     explanation: [
-      "AI pro hodnocení výsledků učení, určení úrovně vzdělávání nebo hlídání podvádění při testech patří mezi vysoce rizikové systémy. Povinnosti škol jako zavádějících subjektů (lidský dohled, používání podle návodu) platí od 2. 12. 2027.",
+      "AI pro hodnocení výsledků učení, určení úrovně vzdělávání nebo hlídání podvádění při testech patří mezi vysoce rizikové systémy. Povinnosti škol, které takovou AI používají (lidský dohled, používání podle návodu), platí od 2. 12. 2027.",
       "O hodnocení žáka rozhoduje učitel. Rozhodnutí s právními účinky nesmí vznikat jen automaticky.",
     ],
     refs: [

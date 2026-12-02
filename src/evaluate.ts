@@ -82,6 +82,6 @@ export const VERDICT: Readonly<Record<Level, { readonly title: string; readonly 
   },
   stop: {
     title: "Aplikaci zatím nepoužívejte",
-    text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na rozpor s předpisy. Vyřešte nejdřív body označené červeně.",
+    text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na rozpor s předpisy. Vyřešte nejdřív body označené „Riziko“.",
   },
 };

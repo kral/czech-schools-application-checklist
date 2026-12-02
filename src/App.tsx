@@ -3,6 +3,7 @@ import { type ReactElement, useCallback } from "react";
 import { InfoForm } from "./components/InfoForm.tsx";
 import { Intro } from "./components/Intro.tsx";
 import { PrintReport } from "./components/PrintReport.tsx";
+import { ProgressBar } from "./components/ProgressBar.tsx";
 import { QuestionCard } from "./components/QuestionCard.tsx";
 import { ResultPanel } from "./components/ResultPanel.tsx";
 import { SiteFooter } from "./components/SiteFooter.tsx";
@@ -21,11 +22,17 @@ function printReport(appName: string): void {
 }
 
 export function App(): ReactElement {
-  const { answers, info, questions, evaluation, setInfo, answer, reset } = useChecklist();
+  const { answers, info, questions, evaluation, progress, setInfo, answer, reset } = useChecklist();
 
   const handlePrint = useCallback((): void => {
     printReport(info.appName);
   }, [info.appName]);
+
+  const handleReset = useCallback((): void => {
+    reset();
+    document.querySelector<HTMLElement>("#top")?.focus();
+    globalThis.scrollTo(0, 0);
+  }, [reset]);
 
   return (
     <>
@@ -33,6 +40,7 @@ export function App(): ReactElement {
         <Intro />
         <main>
           <InfoForm info={info} onChange={setInfo} />
+          <ProgressBar progress={progress} />
           {questions.map((question, index) => (
             <QuestionCard
               key={question.id}
@@ -42,7 +50,12 @@ export function App(): ReactElement {
               onAnswer={answer}
             />
           ))}
-          <ResultPanel evaluation={evaluation} onPrint={handlePrint} onReset={reset} />
+          <ResultPanel
+            evaluation={evaluation}
+            progress={progress}
+            onPrint={handlePrint}
+            onReset={handleReset}
+          />
         </main>
         <SiteFooter />
       </div>
