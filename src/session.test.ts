@@ -6,6 +6,7 @@ import {
   SESSION_KEY,
   browserSession,
   clearSession,
+  isEmptySession,
   loadSession,
   saveSession,
 } from "./session.ts";
@@ -110,5 +111,14 @@ describe("browserSession", () => {
     const result = browserSession();
     Reflect.deleteProperty(globalThis, "sessionStorage");
     expect(result).toBeUndefined();
+  });
+});
+
+describe("isEmptySession", () => {
+  it("is empty only without answers and app name", () => {
+    expect(isEmptySession(EMPTY_SESSION)).toBe(true);
+    expect(isEmptySession({ answers: {}, info: { appName: "  " } })).toBe(true);
+    expect(isEmptySession({ answers: { a: "b" }, info: { appName: "" } })).toBe(false);
+    expect(isEmptySession({ answers: {}, info: { appName: "X" } })).toBe(false);
   });
 });

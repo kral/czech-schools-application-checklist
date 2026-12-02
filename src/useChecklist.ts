@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { QUESTIONS } from "./data/questions.ts";
-import { type Evaluation, evaluate, visibleQuestions } from "./evaluate.ts";
+import { type Evaluation, evaluate, pruneHidden, visibleQuestions } from "./evaluate.ts";
 import type { Answers, AppInfo, Question } from "./model.ts";
 import { type Progress, progress as computeProgress } from "./progress.ts";
 import {
   EMPTY_SESSION,
   browserSession,
   clearSession,
+  isEmptySession,
   loadSession,
   saveSession,
 } from "./session.ts";
@@ -33,13 +34,22 @@ function warnBeforeLeaving(event: BeforeUnloadEvent): void {
  */
 export function useChecklist(): Checklist {
   const [initial] = useState(() => loadSession(browserSession()));
-  const [answers, setAnswers] = useState<Answers>(initial.answers);
+  const [answers, setAnswers] = useState<Answers>(() => pruneHidden(QUESTIONS, initial.answers));
   const [info, setInfo] = useState<AppInfo>(initial.info);
-  const hasAnswers = Object.keys(answers).length > 0;
 
   useEffect(() => {
-    saveSession(browserSession(), { answers, info });
+    const state = { answers, info };
+    if (isEmptySession(state)) {
+      clearSession(browserSession());
+    } else {
+      saveSession(browserSession(), state);
+    }
   }, [answers, info]);
+
+  const questions = useMemo(() => visibleQuestions(QUESTIONS, answers), [answers]);
+  const evaluation = useMemo(() => evaluate(QUESTIONS, answers), [answers]);
+  const progress = useMemo(() => computeProgress(QUESTIONS, answers), [answers]);
+  const hasAnswers = progress.answered > 0 || info.appName.trim() !== "";
 
   useEffect(() => {
     if (!hasAnswers) {
@@ -51,16 +61,11 @@ export function useChecklist(): Checklist {
     };
   }, [hasAnswers]);
 
-  const questions = useMemo(() => visibleQuestions(QUESTIONS, answers), [answers]);
-  const evaluation = useMemo(() => evaluate(QUESTIONS, answers), [answers]);
-  const progress = useMemo(() => computeProgress(QUESTIONS, answers), [answers]);
-
   const answer = useCallback((questionId: string, optionId: string): void => {
-    setAnswers((previous) => ({ ...previous, [questionId]: optionId }));
+    setAnswers((previous) => pruneHidden(QUESTIONS, { ...previous, [questionId]: optionId }));
   }, []);
 
   const reset = useCallback((): void => {
-    clearSession(browserSession());
     setAnswers(EMPTY_SESSION.answers);
     setInfo(EMPTY_SESSION.info);
   }, []);

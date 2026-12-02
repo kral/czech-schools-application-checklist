@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { QUESTIONS } from "./data/questions.ts";
-import { evaluate, selectedOption, visibleQuestions, worstLevel } from "./evaluate.ts";
+import { evaluate, pruneHidden, selectedOption, visibleQuestions, worstLevel } from "./evaluate.ts";
 import type { Answers, Question } from "./model.ts";
 
 function completeResult(questions: readonly Question[], answers: Answers) {
@@ -116,5 +116,25 @@ describe("question data", () => {
     const trigger = QUESTIONS.find((x) => x.id === questionId);
     expect(trigger?.options.map((x) => x.id)).toContain(optionId);
     expect(ids.indexOf(questionId)).toBeLessThan(ids.indexOf(id));
+  });
+});
+
+describe("pruneHidden", () => {
+  it("drops answers to hidden questions, including chained ones", () => {
+    const chained: readonly Question[] = [
+      q("a"),
+      q("b", { questionId: "a", optionId: "warn" }),
+      q("c", { questionId: "b", optionId: "stop" }),
+    ];
+    expect(pruneHidden(chained, { a: "ok", b: "stop", c: "ok" })).toEqual({ a: "ok" });
+    expect(pruneHidden(chained, { a: "warn", b: "stop", c: "ok" })).toEqual({
+      a: "warn",
+      b: "stop",
+      c: "ok",
+    });
+  });
+
+  it("keeps unanswered visible questions out", () => {
+    expect(pruneHidden(SAMPLE, { b: "ok" })).toEqual({ b: "ok" });
   });
 });

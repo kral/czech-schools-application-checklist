@@ -108,6 +108,91 @@
         "object": "document",
         "property": "cookie",
         "message": "Checklist nepou\u017e\u00edv\u00e1 cookies."
+      },
+      {
+        "object": "globalThis",
+        "property": "indexedDB",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "globalThis",
+        "property": "caches",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "globalThis",
+        "property": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "globalThis",
+        "property": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "globalThis",
+        "property": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "localStorage",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "self",
+        "property": "indexedDB",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "self",
+        "property": "caches",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "self",
+        "property": "fetch",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "self",
+        "property": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "indexedDB",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "window",
+        "property": "caches",
+        "message": "Checklist ukl\u00e1d\u00e1 jen do sessionStorage p\u0159es src/session.ts."
+      },
+      {
+        "object": "window",
+        "property": "XMLHttpRequest",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "WebSocket",
+        "message": "Checklist nic neodes\u00edl\u00e1."
+      },
+      {
+        "object": "window",
+        "property": "EventSource",
+        "message": "Checklist nic neodes\u00edl\u00e1."
       }
     ]
   },
@@ -119,11 +204,18 @@
       }
     },
     {
-      "files": ["vite.config.ts", "vitest.config.ts"],
+      "files": ["playwright.config.ts", "vite.config.ts", "vitest.config.ts"],
       "rules": {
         "import/no-default-export": "off"
       }
+    },
+    {
+      "files": ["e2e/**"],
+      "rules": {
+        "eslint/no-restricted-properties": "off",
+        "eslint/no-restricted-globals": "off"
+      }
     }
   ],
-  "ignorePatterns": ["dist", "coverage"]
+  "ignorePatterns": ["coverage", "dist", "playwright-report", "test-results"]
 }

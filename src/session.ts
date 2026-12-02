@@ -15,7 +15,8 @@ export interface SessionState {
   readonly info: AppInfo;
 }
 
-export const SESSION_KEY = "czech-schools-application-checklist";
+/** Při změně významu otázek nebo možností zvyšte verzi, staré odpovědi se pak nenačtou. */
+export const SESSION_KEY = "czech-schools-application-checklist:v1";
 
 export const EMPTY_SESSION: SessionState = { answers: {}, info: { appName: "" } };
 
@@ -26,6 +27,10 @@ function isStringRecord(value: unknown): value is Record<string, string> {
     !Array.isArray(value) &&
     Object.values(value).every((item) => typeof item === "string")
   );
+}
+
+export function isEmptySession(state: SessionState): boolean {
+  return Object.keys(state.answers).length === 0 && state.info.appName.trim() === "";
 }
 
 /** Úložiště karty, nebo `undefined`, když je prohlížeč zakazuje. */

@@ -17,7 +17,8 @@
   --text: #171c3a;
   --muted: #535c85;
   --line: #d5daee;
-  --line-strong: #8f98c4;
+  --line-strong: #7f89bb;
+  --progress-fill: var(--ink);
   --paper: #ffffff;
   --bg: #eff1f9;
   --tint: #eef0fc;
@@ -61,6 +62,7 @@
     --muted: #a9b1d8;
     --line: #2c356a;
     --line-strong: #6570ad;
+    --progress-fill: var(--link);
     --paper: #161c42;
     --bg: #0b0f29;
     --tint: #1f2757;
@@ -85,6 +87,8 @@
 
 html {
   font-size: 100%;
+  /* Fokus a cíle odkazů nesmí skončit pod přilepenou lištou průběhu. */
+  scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -362,12 +366,6 @@ a:hover {
   margin: 0 0 0.5em;
 }
 
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-
 .field {
   display: flex;
   flex-direction: column;
@@ -622,14 +620,9 @@ fieldset.question {
   margin-top: 0.5rem;
 }
 
-.table-scroll {
-  overflow-x: auto;
-  margin-top: 0.75rem;
-}
-
 .comparison {
   width: 100%;
-  min-width: 34rem;
+  margin-top: 0.75rem;
   border-collapse: collapse;
   font-size: var(--step--1);
   line-height: 1.4;
@@ -651,6 +644,35 @@ fieldset.question {
 .comparison tbody th {
   width: 22%;
   font-weight: 700;
+}
+
+/* Na úzkém displeji se srovnání skládá pod sebe, aby se tabulka nemusela posouvat do strany. */
+@media (max-width: 40rem) {
+  .comparison thead {
+    display: none;
+  }
+
+  .comparison tr,
+  .comparison th,
+  .comparison td {
+    display: block;
+    width: auto;
+  }
+
+  .comparison tbody th {
+    width: auto;
+    padding-top: 1rem;
+    border-bottom: 0;
+  }
+
+  .comparison td {
+    padding-top: 0.15rem;
+  }
+
+  .comparison td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
 }
 
 .refs {
@@ -852,12 +874,12 @@ button.primary:active {
 }
 
 .progress progress::-webkit-progress-value {
-  background: var(--ink);
+  background: var(--progress-fill);
   border-radius: 999px;
 }
 
 .progress progress::-moz-progress-bar {
-  background: var(--ink);
+  background: var(--progress-fill);
   border-radius: 999px;
 }
 

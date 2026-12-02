@@ -17,8 +17,15 @@ function printReport(appName: string): void {
   const previousTitle = document.title;
   const name = appName.trim() === "" ? "aplikace" : appName.trim();
   document.title = `Vyhodnoceni - ${name}`;
+  // Na mobilech je print() neblokující, titulek (= název PDF) se proto vrací až po tisku.
+  globalThis.addEventListener(
+    "afterprint",
+    () => {
+      document.title = previousTitle;
+    },
+    { once: true },
+  );
   globalThis.print();
-  document.title = previousTitle;
 }
 
 export function App(): ReactElement {

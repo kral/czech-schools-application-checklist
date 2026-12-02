@@ -54,7 +54,9 @@ npm run check      # vše, co spouští CI
 | `test`                    | Vitest se 100% pokrytím logiky vyhodnocení a dat                                         |
 | `build`                   | produkční build (Vite)                                                                   |
 
-CI (GitHub Actions) spouští všechny kontroly u každého pushe a pull requestu.
+CI (GitHub Actions) spouští u každého pushe a pull requestu `npm run check` a v druhém jobu testy v prohlížeči (`npm run e2e`, Playwright + axe-core): že stránka nic neodesílá a ukládá jen do `sessionStorage`, že CSP blokuje odesílání, tok vyplnění, obnovení a reset, a přístupnost (WCAG 2.2 AA) na mobilu i desktopu ve světlém i tmavém režimu.
+
+Lokálně: `npx playwright install chromium && npm run e2e`, případně se systémovým Chromem `PW_CHROMIUM_PATH=/usr/bin/google-chrome npm run e2e`.
 
 ## Nasazení
 

@@ -1,10 +1,40 @@
 import react from "@vitejs/plugin-react";
+import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
 import { SECURITY_HEADERS } from "./src/privacy.ts";
 
+/** Písma pro základní latinku se stahují hned s HTML, ne až po vykreslení (menší posun layoutu). */
+function preloadLatinFonts(): Plugin {
+  return {
+    name: "preload-latin-fonts",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, context) {
+        const files = Object.keys(context.bundle ?? {}).filter((file) =>
+          /-latin-wght-normal-[\w-]+\.woff2$/u.test(file),
+        );
+        return files.map((file) => ({
+          tag: "link",
+          attrs: {
+            rel: "preload",
+            href: `/${file}`,
+            as: "font",
+            type: "font/woff2",
+            crossorigin: "",
+          },
+          injectTo: "head",
+        }));
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), preloadLatinFonts()],
+  // Polyfill pro modulepreload obsahuje fetch(); moderní prohlížeče ho nepotřebují.
+  build: { modulePreload: { polyfill: false } },
   // Stejné hlavičky jako na Vercelu, aby se CSP dala ověřit lokálně přes `vite preview`.
   preview: { headers: SECURITY_HEADERS },
   test: {

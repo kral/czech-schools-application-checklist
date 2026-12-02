@@ -105,7 +105,7 @@ interface Props {
 /** Plné vyhodnocení pro tisk do PDF, včetně vysvětlení a předpisů. Na obrazovce je skryté. */
 export function PrintReport({ info, questions, answers, evaluation, date }: Props): ReactElement {
   return (
-    <section className="print-report" aria-hidden="true">
+    <section className="print-report">
       <p className="brand">
         <Semaphore show="all" className="brand-mark" />
         Checklist pro učitele

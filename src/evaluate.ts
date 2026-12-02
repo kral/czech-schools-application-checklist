@@ -13,6 +13,25 @@ export function worstLevel(levels: readonly Level[]): Level {
   return worst;
 }
 
+/**
+ * Odpovědi jen na otázky, které jsou při daných odpovědích vidět. Odpověď na skrytou otázku
+ * se zahodí, aby se po jejím opětovném zobrazení tiše nevrátila. Podmínky `showIf` odkazují
+ * jen na dřívější otázky, takže stačí jeden průchod v pořadí.
+ */
+export function pruneHidden(questions: readonly Question[], answers: Answers): Answers {
+  const kept: Record<string, string> = {};
+  for (const question of questions) {
+    const visible =
+      question.showIf === undefined ||
+      kept[question.showIf.questionId] === question.showIf.optionId;
+    const optionId = answers[question.id];
+    if (visible && optionId !== undefined) {
+      kept[question.id] = optionId;
+    }
+  }
+  return kept;
+}
+
 /** Otázky, které se mají při daných odpovědích zobrazit. */
 export function visibleQuestions(questions: readonly Question[], answers: Answers): Question[] {
   return questions.filter(
