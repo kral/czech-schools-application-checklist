@@ -35,7 +35,7 @@ export default defineConfig({
   plugins: [react(), preloadLatinFonts()],
   // Polyfill pro modulepreload obsahuje fetch(); moderní prohlížeče ho nepotřebují.
   build: { modulePreload: { polyfill: false } },
-  // Stejné hlavičky jako na Vercelu, aby se CSP dala ověřit lokálně přes `vite preview`.
+  // Stejné hlavičky jako na Cloudflare Pages (public/_headers), aby se CSP dala ověřit lokálně přes `vite preview`.
   preview: { headers: SECURITY_HEADERS },
   test: {
     include: ["src/**/*.test.ts"],

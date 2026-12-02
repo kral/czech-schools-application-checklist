@@ -8,9 +8,9 @@ U každé otázky je accordion „Proč se ptáme a podle čeho“ s vysvětlen�
 
 Rozpracované odpovědi drží jen `sessionStorage` dané karty: přežijí obnovení stránky a po zavření karty je prohlížeč zahodí (při obnovení zavřené karty nebo relace se mohou vrátit, proto web na sdíleném počítači radí kliknout na „Začít znovu“). Nově otevřené karty je nevidí. Před zavřením karty s rozpracovanými odpověďmi prohlížeč upozorní. Žádné cookies, analytika ani zdroje z cizích serverů (písma jsou přibalená). Tvrzení jsou vynucená technicky:
 
-- **Content-Security-Policy** (`vercel.json`, stejná i ve `vite preview`): `connect-src 'none'`, `form-action 'none'`, `default-src 'none'`. Stránka tak nemůže posílat data na cizí servery ani na pozadí a nic nenačítá odjinud. (Navigaci nebo načtení vlastního souboru s daty v adrese CSP zakázat neumí; to hlídá kód, lint a testy v prohlížeči.)
+- **Content-Security-Policy** (`public/_headers` pro Cloudflare Pages, stejná i ve `vite preview`): `connect-src 'none'`, `form-action 'none'`, `default-src 'none'`. Stránka tak nemůže posílat data na cizí servery ani na pozadí a nic nenačítá odjinud. (Navigaci nebo načtení vlastního souboru s daty v adrese CSP zakázat neumí; to hlídá kód, lint a testy v prohlížeči.)
 - **oxlint** zakazuje `localStorage`, `indexedDB`, `fetch`, `XMLHttpRequest`, `WebSocket`, `navigator.sendBeacon` a `document.cookie`.
-- **Test** hlídá, že `vercel.json` posílá přesně hlavičky ze `src/privacy.ts`.
+- **Test** hlídá, že `public/_headers` posílá přesně hlavičky ze `src/privacy.ts`.
 
 Texty ujištění pro učitele jsou v [`src/privacy.ts`](src/privacy.ts).
 
@@ -60,7 +60,14 @@ Lokálně: `npx playwright install chromium && npm run e2e`, případně se syst
 
 ## Nasazení
 
-Vercel: framework preset **Vite**, build `npm run build`, výstup `dist`. Žádná další konfigurace není potřeba.
+Cloudflare Pages (bezplatný účet; smlouva o zpracování osobních údajů, [DPA](https://www.cloudflare.com/cloudflare-customer-dpa/), se vztahuje i na něj):
+
+- propojit s GitHub repozitářem, produkční větev `main`,
+- framework preset **Vite**, build `npm run build`, výstup `dist`, verze Node z `.nvmrc`,
+- hlavičky CSP se načtou ze souboru `public/_headers`,
+- Cloudflare Web Analytics nechat vypnuté.
+
+Vercel se nepoužívá: jeho DPA se vztahuje jen na tarify Pro a Enterprise.
 
 ## Upozornění a vyloučení odpovědnosti
 

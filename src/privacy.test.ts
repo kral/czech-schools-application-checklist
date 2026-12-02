@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import vercelJson from "../vercel.json";
+import headersFile from "../public/_headers?raw";
 import {
   CONTENT_SECURITY_POLICY,
   PRIVACY_POINTS,
@@ -8,22 +8,26 @@ import {
   SECURITY_HEADERS,
 } from "./privacy.ts";
 
-interface VercelConfig {
-  readonly headers: readonly {
-    readonly source: string;
-    readonly headers: readonly { readonly key: string; readonly value: string }[];
-  }[];
+/** Hlavičky z `public/_headers` (formát Cloudflare Pages): cesta a odsazené řádky „Název: hodnota“. */
+function parseHeaders(text: string): { paths: string[]; headers: Record<string, string> } {
+  const lines = text.split("\n").filter((line) => line.trim() !== "" && !line.startsWith("#"));
+  const paths = lines.filter((line) => !line.startsWith(" "));
+  const headers = Object.fromEntries(
+    lines
+      .filter((line) => line.startsWith(" "))
+      .map((line) => {
+        const separator = line.indexOf(":");
+        return [line.slice(0, separator).trim(), line.slice(separator + 1).trim()];
+      }),
+  );
+  return { paths, headers };
 }
 
-const vercel: VercelConfig = vercelJson;
-
 describe("security headers", () => {
-  it("vercel.json serves exactly the headers defined in privacy.ts", () => {
-    const served = Object.fromEntries(
-      vercel.headers.flatMap((rule) => rule.headers).map(({ key, value }) => [key, value]),
-    );
-    expect(vercel.headers.map((rule) => rule.source)).toEqual(["/(.*)"]);
-    expect(served).toEqual(SECURITY_HEADERS);
+  it("public/_headers serves exactly the headers defined in privacy.ts on every path", () => {
+    const { paths, headers } = parseHeaders(headersFile);
+    expect(paths).toEqual(["/*"]);
+    expect(headers).toEqual(SECURITY_HEADERS);
   });
 
   it.each(["connect-src 'none'", "form-action 'none'", "default-src 'none'"])(
