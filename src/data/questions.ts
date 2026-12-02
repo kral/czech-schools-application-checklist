@@ -40,7 +40,7 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown("Zeptejte se vedení školy, zda je aplikace schválená a pro jaké použití."),
     ],
     explanation: [
-      "Za osobní údaje žáků odpovídá škola jako správce. Učitel s nimi pracuje podle jejích pokynů; když aplikaci zavede bez vědomí školy, může se odpovědnosti vystavit i sám. Dodavatel aplikace má být v roli zpracovatele a škola s ním musí mít smlouvu o zpracování osobních údajů.",
+      "Za údaje žáků odpovídá škola. Učitel s nimi pracuje podle jejích pokynů. Když aplikaci zavede bez vědomí školy, může nést odpovědnost i on sám. Dodavatel aplikace pracuje s údaji za školu, a proto s ním škola musí mít smlouvu o zpracování osobních údajů.",
       "Obchodní podmínky, které odkliknete při registraci, takovou smlouvu nenahrazují. Proto je dobré, aby aplikace měla školní nebo vzdělávací verzi a schválil ji ředitel.",
     ],
     refs: [
@@ -116,8 +116,8 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown("Projděte registraci nebo nastavení aplikace a zjistěte, na co se ptá."),
     ],
     explanation: [
-      "Škola smí zpracovávat jen údaje, které pro daný účel opravdu potřebuje (minimalizace údajů). Do aplikací se nevkládají údaje ze školní matriky nad nutnou míru.",
-      "Údaje o zdraví a biometrické údaje, podle kterých se člověk jednoznačně rozpoznává, patří mezi zvláštní kategorie osobních údajů. Údaje o speciálních vzdělávacích potřebách a podpůrných opatřeních mezi ně patří, když vypovídají o zdraví žáka, což bývá často. Zvláštní kategorie se smějí zpracovávat jen na základě některé z výjimek, které GDPR stanoví.",
+      "Škola smí používat jen údaje, které pro daný účel opravdu potřebuje. Do aplikací nevkládejte z matriky víc, než je nutné.",
+      "Údaje o zdraví a biometrické údaje, podle kterých se dá člověk rozpoznat (například obličej nebo otisk prstu), jsou citlivé. Citlivé jsou často i údaje o speciálních vzdělávacích potřebách, protože vypovídají o zdraví žáka. Citlivé údaje se smějí používat jen ve výjimečných případech, které GDPR vyjmenovává.",
     ],
     refs: [
       ref("gdpr", "čl. 5 odst. 1 písm. c)"),
@@ -143,7 +143,7 @@ const QUESTION_TEXTS: readonly Question[] = [
     ],
     explanation: [
       "Mnoho aplikací pro veřejnost zakazuje používání dětem do 13 nebo 16 let. Když je žáci použijí na pokyn školy, porušují podmínky služby a odpovědnost může nést škola.",
-      "Nezletilý může sám právně jednat jen v rozsahu přiměřeném rozumové a volní vyspělosti nezletilých jeho věku. Mladší žáci proto často nemohou podmínky služby sami platně přijmout.",
+      "Dítě může samo uzavírat jen takové dohody, které odpovídají jeho věku a vyspělosti. Mladší žáci proto často nemohou podmínky služby sami platně přijmout.",
     ],
     refs: [ref("obcanskyZakonik", "§ 31"), ref("gdpr", "čl. 8 odst. 1")],
   },
@@ -169,8 +169,8 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown("Najděte to v podmínkách aplikace, nebo se zeptejte vedení školy."),
     ],
     explanation: [
-      "V Česku může dítě samo souhlasit se zpracováním údajů online službou až od 15 let. Když aplikaci zadává škola, souhlas žáka obvykle nestačí a není ani vhodným důvodem zpracování, proto ji má schválit vedení.",
-      "Jde-li o souhlas se zpracováním osobních údajů, musí být dobrovolný a odvolatelný a žák bez něj nesmí být znevýhodněn.",
+      "V Česku může dítě samo souhlasit se zpracováním svých údajů online službou až od 15 let. Když aplikaci zadává škola, souhlas žáka obvykle nestačí a škola by se o něj neměla opírat. Proto má aplikaci schválit vedení.",
+      "Pokud škola o souhlas žádá, musí být dobrovolný, dá se kdykoli odvolat a žák bez něj nesmí být znevýhodněn.",
     ],
     refs: [ref("zou", "§ 7"), ref("gdpr", "čl. 7 odst. 3 a 4"), ref("gdpr", "čl. 8")],
   },
@@ -263,8 +263,8 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown("Zeptejte se vedení, zda škola má pro nahrávky žáků souhlas rodičů."),
     ],
     explanation: [
-      "Zachytit a šířit podobu člověka nebo pořídit záznam z jeho soukromí lze až na zákonné výjimky jen s jeho svolením; za dítě ho zpravidla dává zákonný zástupce. Chráněný je i hlas a jiné projevy osobní povahy.",
-      "Fotka nebo nahrávka žáka je zároveň osobní údaj, takže škola potřebuje i důvod zpracování podle GDPR.",
+      "Fotit, natáčet nebo nahrávat člověka a záznam šířit lze až na výjimky stanovené zákonem jen s jeho svolením. Za dítě ho obvykle dávají rodiče. Chráněný je i hlas.",
+      "Fotka nebo nahrávka žáka je zároveň osobní údaj, takže škola k ní potřebuje i důvod podle GDPR.",
     ],
     refs: [
       ref("obcanskyZakonik", "§ 81"),
@@ -377,8 +377,8 @@ const QUESTION_TEXTS: readonly Question[] = [
       unknown("Zjistěte v podmínkách nebo na webu aplikace, zda AI hodnotí práci žáků."),
     ],
     explanation: [
-      "Žáka hodnotí vyučující podle pravidel školního řádu. Rozhodnutí, které má pro žáka právní účinky nebo se ho podobně významně dotýká, nesmí až na výjimky vznikat jen automaticky; to platí podle GDPR už dnes.",
-      "AI pro hodnocení výsledků učení, určení úrovně vzdělávání nebo hlídání podvádění při testech může patřit mezi vysoce rizikové systémy. Povinnosti škol, které takovou AI používají jako tzv. zavádějící subjekt (lidský dohled, používání podle návodu), se začnou uplatňovat 2. 12. 2027; pro systémy uvedené na trh dříve platí přechodná pravidla.",
+      "Žáka hodnotí vyučující podle pravidel školního řádu. Důležitá rozhodnutí o žákovi nesmí podle GDPR až na výjimky dělat jen počítač bez člověka. To platí už dnes.",
+      "AI, která hodnotí výsledky učení, zařazuje žáky podle úrovně nebo hlídá podvádění při testech, může patřit mezi vysoce rizikové systémy. Škola, která ji používá, bude od 2. 12. 2027 muset zajistit dohled člověka a používat ji podle návodu dodavatele. Pro systémy uvedené na trh dříve platí přechodná pravidla.",
     ],
     refs: [
       ref("gdpr", "čl. 22"),
