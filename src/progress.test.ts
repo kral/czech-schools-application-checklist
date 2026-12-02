@@ -21,7 +21,7 @@ function question(id: string, showIf?: Question["showIf"]): Question {
 const SAMPLE: readonly Question[] = [
   question("a"),
   question("b"),
-  question("b1", { questionId: "b", optionId: "yes" }),
+  question("b1", { questionId: "b", optionIds: ["yes"] }),
   question("c"),
 ];
 

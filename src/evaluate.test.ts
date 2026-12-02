@@ -30,7 +30,11 @@ const q = (id: string, showIf?: Question["showIf"]): Question => ({
   ...(showIf === undefined ? {} : { showIf }),
 });
 
-const SAMPLE: readonly Question[] = [q("a"), q("b"), q("c", { questionId: "a", optionId: "warn" })];
+const SAMPLE: readonly Question[] = [
+  q("a"),
+  q("b"),
+  q("c", { questionId: "a", optionIds: ["warn"] }),
+];
 
 describe("worstLevel", () => {
   it("returns ok for no levels", () => {
@@ -112,9 +116,10 @@ describe("question data", () => {
     expect(conditional.length).toBeGreaterThan(0);
   });
 
-  it.each(conditional)("$id has a valid trigger", ({ id, questionId, optionId }) => {
+  it.each(conditional)("$id has a valid trigger", ({ id, questionId, optionIds }) => {
     const trigger = QUESTIONS.find((x) => x.id === questionId);
-    expect(trigger?.options.map((x) => x.id)).toContain(optionId);
+    expect(optionIds.length).toBeGreaterThan(0);
+    expect(trigger?.options.map((x) => x.id)).toEqual(expect.arrayContaining([...optionIds]));
     expect(ids.indexOf(questionId)).toBeLessThan(ids.indexOf(id));
   });
 });
@@ -123,8 +128,8 @@ describe("pruneHidden", () => {
   it("drops answers to hidden questions, including chained ones", () => {
     const chained: readonly Question[] = [
       q("a"),
-      q("b", { questionId: "a", optionId: "warn" }),
-      q("c", { questionId: "b", optionId: "stop" }),
+      q("b", { questionId: "a", optionIds: ["warn"] }),
+      q("c", { questionId: "b", optionIds: ["stop"] }),
     ];
     expect(pruneHidden(chained, { a: "ok", b: "stop", c: "ok" })).toEqual({ a: "ok" });
     expect(pruneHidden(chained, { a: "warn", b: "stop", c: "ok" })).toEqual({

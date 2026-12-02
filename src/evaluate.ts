@@ -23,7 +23,7 @@ export function pruneHidden(questions: readonly Question[], answers: Answers): A
   for (const question of questions) {
     const visible =
       question.showIf === undefined ||
-      kept[question.showIf.questionId] === question.showIf.optionId;
+      question.showIf.optionIds.includes(kept[question.showIf.questionId] ?? "");
     const optionId = answers[question.id];
     if (visible && optionId !== undefined) {
       kept[question.id] = optionId;
@@ -37,7 +37,7 @@ export function visibleQuestions(questions: readonly Question[], answers: Answer
   return questions.filter(
     (question) =>
       question.showIf === undefined ||
-      answers[question.showIf.questionId] === question.showIf.optionId,
+      question.showIf.optionIds.includes(answers[question.showIf.questionId] ?? ""),
   );
 }
 
@@ -98,8 +98,8 @@ interface Verdict {
 
 const VERDICT_TEXTS: Readonly<Record<Level, Verdict>> = {
   ok: {
-    title: "Aplikaci můžete použít",
-    text: "Podle vašich odpovědí nic nebrání používání ve výuce. Při změně podmínek nebo funkcí aplikace projděte checklist znovu.",
+    title: "Nenašli jsme překážku",
+    text: "Podle vašich odpovědí nic nebrání použití ve výuce. Při změně podmínek nebo funkcí aplikace projděte checklist znovu.",
   },
   warn: {
     title: "Před použitím se poraďte s vedením",
@@ -110,6 +110,11 @@ const VERDICT_TEXTS: Readonly<Record<Level, Verdict>> = {
     text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na rozpor s předpisy. Vyřešte nejdřív body označené „Riziko“.",
   },
 };
+
+/** Zobrazuje se u každého verdiktu na obrazovce i v PDF. */
+export const RESULT_DISCLAIMER = cz(
+  "Výsledek vychází jen z odpovědí, které vyplnil učitel podle svých znalostí; nikdo je neověřoval. Nenahrazuje schválení vedením školy ani posouzení pověřencem pro ochranu osobních údajů.",
+);
 
 function czVerdict(verdict: Verdict): Verdict {
   return { title: cz(verdict.title), text: cz(verdict.text) };

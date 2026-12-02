@@ -2,7 +2,7 @@
 export const PRIVACY_TITLE = "Nic se neodesílá";
 
 export const PRIVACY_POINTS: readonly string[] = [
-  "Odpovědi se nikam neodesílají. Drží si je jen tato karta prohlížeče, takže přežijí obnovení stránky, a po zavření karty se smažou.",
+  "Odpovědi se nikam neodesílají. Drží si je jen tato karta prohlížeče, takže přežijí obnovení stránky. Po zavření karty je prohlížeč zahodí; když zavřenou kartu obnovíte, mohou se vrátit. Na sdíleném počítači proto po dokončení klikněte na „Začít znovu“.",
   "Stránka nepoužívá cookies, analytiku ani sledování a nenačítá nic z cizích serverů.",
   "PDF vzniká přímo ve vašem prohlížeči a ukládáte si ho sami, kam chcete.",
   "Checklist se neptá na údaje o žácích ani na vaše jméno.",

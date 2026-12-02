@@ -58,7 +58,7 @@ describe("czQuestion", () => {
     ],
     explanation: ["Podle čl. 8 odst. 1."],
     refs: [{ act: "Zákon č. 110/2019 Sb.", provision: "§ 7", url: "https://e-sbirka.gov.cz/x" }],
-    showIf: { questionId: "b", optionId: "yes" },
+    showIf: { questionId: "b", optionIds: ["yes"] },
   };
 
   it("typesets every text and keeps ids, levels and links", () => {
@@ -76,7 +76,7 @@ describe("czQuestion", () => {
           url: "https://e-sbirka.gov.cz/x",
         },
       ],
-      showIf: { questionId: "b", optionId: "yes" },
+      showIf: { questionId: "b", optionIds: ["yes"] },
     });
     expect(czQuestion(base)).not.toHaveProperty("hint");
   });

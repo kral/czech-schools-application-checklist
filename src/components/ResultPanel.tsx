@@ -1,6 +1,6 @@
 import { type ReactElement, useCallback, useState } from "react";
 
-import { VERDICT, type Evaluation } from "../evaluate.ts";
+import { RESULT_DISCLAIMER, VERDICT, type Evaluation } from "../evaluate.ts";
 import { type Progress, questionAnchor, remainingLabel } from "../progress.ts";
 import { LevelBadge } from "./LevelBadge.tsx";
 import { RESULT_ID } from "./ProgressBar.tsx";
@@ -17,6 +17,7 @@ function CompleteVerdict({
       <Semaphore show={evaluation.level} className="verdict-semaphore" />
       <h2 id="result-title">{VERDICT[evaluation.level].title}</h2>
       <p>{VERDICT[evaluation.level].text}</p>
+      <p className="disclaimer">{RESULT_DISCLAIMER}</p>
       {evaluation.findings.length === 0 ? null : (
         <ul className="findings">
           {evaluation.findings.map(({ question, option }) => (

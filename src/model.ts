@@ -28,8 +28,8 @@ export interface Question {
   /** Vysvětlení v accordionu: proč se ptáme. Každá položka je jeden odstavec. */
   readonly explanation: readonly string[];
   readonly refs: readonly LegalRef[];
-  /** Otázka se zobrazí jen tehdy, když na jinou otázku padla daná odpověď. */
-  readonly showIf?: { readonly questionId: string; readonly optionId: string };
+  /** Otázka se zobrazí jen tehdy, když na jinou otázku padla jedna z daných odpovědí. */
+  readonly showIf?: { readonly questionId: string; readonly optionIds: readonly string[] };
 }
 
 /** Odpovědi: id otázky → id zvolené možnosti. */

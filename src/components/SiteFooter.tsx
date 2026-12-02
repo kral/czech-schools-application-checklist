@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 
-import { LEGAL_AS_OF, REPO_URL } from "../config.ts";
+import { AUTHOR, CHECKLIST_VERSION, ISSUES_URL, LEGAL_AS_OF, REPO_URL } from "../config.ts";
 import { ACTS } from "../data/acts.ts";
 import type { LegalRef } from "../model.ts";
 import { HOSTING_NOTE } from "../privacy.ts";
@@ -25,17 +25,20 @@ export function SiteFooter(): ReactElement {
       <Inspiration />
       <Typeset>
         <p className="small">
-          Právní stav ke dni {LEGAL_AS_OF}. Checklist je orientační pomůcka a nenahrazuje posouzení
-          pověřencem pro ochranu osobních údajů ani právní poradenství. Na základní a střední školy
-          se nevztahuje zákon o kybernetické bezpečnosti (NIS2), hlavní povinnosti plynou z GDPR a
-          školského zákona.
+          Verze checklistu {CHECKLIST_VERSION}, právní stav ke dni {LEGAL_AS_OF}. Checklist je
+          orientační pomůcka a nenahrazuje posouzení pověřencem pro ochranu osobních údajů ani
+          právní poradenství. Nejde o oficiální materiál MŠMT ani Úřadu pro ochranu osobních údajů.
         </p>
         <p className="small">
-          {HOSTING_NOTE} Že stránka nic neodesílá, si může kdokoli ověřit ve zdrojovém kódu a v
-          hlavičce Content-Security-Policy, která odesílání blokuje.
+          {HOSTING_NOTE} Že stránka nic neodesílá, si může kdokoli ověřit ve zdrojovém kódu.
+          Hlavička Content-Security-Policy navíc prohlížeči zakazuje posílat data na cizí servery a
+          na pozadí.
         </p>
         <p className="small">
-          Otevřený projekt: <a href={REPO_URL}>zdrojový kód a připomínky na GitHubu</a>.
+          Autor: <a href={AUTHOR.url}>{AUTHOR.name}</a>. Návrhy a chyby pište do{" "}
+          <a href={ISSUES_URL}>GitHub Issues</a>. Otevřený projekt:{" "}
+          <a href={REPO_URL}>zdrojový kód na GitHubu</a>, kód pod licencí MIT, texty pod licencí CC
+          BY 4.0.
         </p>
       </Typeset>
     </footer>

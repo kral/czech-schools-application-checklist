@@ -37,7 +37,7 @@ describe("privacy copy", () => {
   it("promises no storage, no sending and no tracking", () => {
     const text = PRIVACY_POINTS.join(" ");
     expect(text).toContain("nikam neodesílají");
-    expect(text).toContain("po zavření karty se smažou");
+    expect(text).toContain("Po zavření karty je prohlížeč zahodí");
     expect(text).toContain("nepoužívá cookies");
   });
 });

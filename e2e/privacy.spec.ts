@@ -23,7 +23,7 @@ test("nic neodesílá a ukládá jen do sessionStorage", async ({ page, baseURL 
   }));
   expect(storage).toEqual({
     local: 0,
-    session: ["czech-schools-application-checklist:v1"],
+    session: ["czech-schools-application-checklist:v2"],
     cookie: "",
     databases: 0,
   });

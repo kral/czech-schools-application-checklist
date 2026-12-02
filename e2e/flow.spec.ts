@@ -37,3 +37,11 @@ test("nová karta začíná prázdná", async ({ page, context }) => {
   await other.goto("/");
   await expect(other.locator("input[type=radio]:checked")).toHaveCount(0);
 });
+
+test("„Nevím“ u AI zobrazí doplňující otázky", async ({ page }) => {
+  await page.goto("/");
+  await page.check("input[name=ai][value=unknown]", { force: true });
+  await expect(page.locator("input[name=aiEmotion]")).toHaveCount(3);
+  await expect(page.locator("input[name=aiAssessment]")).toHaveCount(3);
+  await expect(page.locator("input[name=aiPersonal]")).toHaveCount(3);
+});

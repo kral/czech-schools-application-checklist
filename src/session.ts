@@ -16,7 +16,7 @@ export interface SessionState {
 }
 
 /** Při změně významu otázek nebo možností zvyšte verzi, staré odpovědi se pak nenačtou. */
-export const SESSION_KEY = "czech-schools-application-checklist:v1";
+export const SESSION_KEY = "czech-schools-application-checklist:v2";
 
 export const EMPTY_SESSION: SessionState = { answers: {}, info: { appName: "" } };
 
