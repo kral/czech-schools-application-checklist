@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import { QUESTIONS } from "./data/questions.ts";
-import { evaluate, pruneHidden, selectedOption, visibleQuestions, worstLevel } from "./evaluate.ts";
+import {
+  evaluate,
+  mostlyUnknown,
+  pruneHidden,
+  selectedOption,
+  stopCauses,
+  unknownTotal,
+  visibleQuestions,
+  worstLevel,
+} from "./evaluate.ts";
 import type { Answers, Question } from "./model.ts";
 
 function completeResult(questions: readonly Question[], answers: Answers) {
@@ -142,5 +151,30 @@ describe("pruneHidden", () => {
 
   it("keeps unanswered visible questions out", () => {
     expect(pruneHidden(SAMPLE, { b: "ok" })).toEqual({ b: "ok" });
+  });
+});
+
+describe("stopCauses and mostlyUnknown", () => {
+  const unknownQ: Question = {
+    ...q("u"),
+    options: [
+      { id: "ok", label: "ok", level: "ok", advice: "" },
+      { id: "unknown", label: "Nevím", level: "warn", advice: "" },
+    ],
+  };
+
+  it("lists the answers that caused red", () => {
+    const result = completeResult(SAMPLE, { a: "ok", b: "stop" });
+    expect(stopCauses(result.answered).map((x) => x.question.id)).toEqual(["b"]);
+  });
+
+  it("detects when at least half of the answers are unknown", () => {
+    const qs = [unknownQ, { ...unknownQ, id: "v" }, { ...unknownQ, id: "w" }];
+    const half = completeResult(qs, { u: "unknown", v: "unknown", w: "ok" });
+    expect(mostlyUnknown(half.answered)).toBe(true);
+    expect(unknownTotal(half.answered)).toBe(2);
+    const few = completeResult(qs, { u: "unknown", v: "ok", w: "ok" });
+    expect(mostlyUnknown(few.answered)).toBe(false);
+    expect(mostlyUnknown([])).toBe(false);
   });
 });

@@ -28,3 +28,10 @@ const SHORT_BY_URL = new Map<string, string>(
 export function shortRef(reference: LegalRef): string {
   return `${SHORT_BY_URL.get(reference.url) ?? reference.act} ${reference.provision}`;
 }
+
+/** Citace seskupené podle předpisu: „GDPR čl. 5 odst. 1 písm. e) a čl. 28 odst. 3 písm. g)“. */
+export function shortRefs(refs: readonly LegalRef[]): string {
+  return collectActs(refs)
+    .map((act) => `${SHORT_BY_URL.get(act.url) ?? act.act} ${act.provisions.join(" a ")}`)
+    .join("; ");
+}

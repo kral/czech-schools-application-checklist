@@ -13,7 +13,8 @@ const NEW_WINDOW = " (otevře se v novém okně)";
 export function OfficialSources(): ReactElement {
   return (
     <details className="why">
-      <summary>{cz("Oficiální materiály MŠMT, NPI a ÚOOÚ")}</summary>
+      <summary>{cz("Kde hledat oficiální výklad")}</summary>
+      <p>{cz("Tyto úřady s checklistem nespolupracují a neschvalují ho.")}</p>
       <ul className="refs">
         {OFFICIAL_SOURCES.map((source) => (
           <li key={source.url}>
@@ -39,7 +40,7 @@ export function DataNotice(): ReactElement {
       {CONTACT_FORM_URL === "" ? null : (
         <p>
           <a href={CONTACT_FORM_URL} target="_blank" rel="noreferrer">
-            {cz("Kontaktní formulář pro žádosti o osobní údaje")}
+            {cz("Kontaktní formulář autora")}
             <span className="visually-hidden">{NEW_WINDOW}</span>
           </a>
         </p>

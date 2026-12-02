@@ -99,7 +99,7 @@ interface Verdict {
 const VERDICT_TEXTS: Readonly<Record<Level, Verdict>> = {
   ok: {
     title: "Checklist nenašel překážku",
-    text: "V odpovědích na otázky tohoto checklistu se neobjevilo nic, co by použití ve výuce bránilo. Checklist ale neověřuje všechno: body níže musí posoudit vedení školy. Při změně podmínek nebo funkcí aplikace jej projděte znovu.",
+    text: "V odpovědích na otázky tohoto checklistu se neobjevilo nic, co by použití ve výuce bránilo. Checklist ale neověřuje všechno: body níže má posoudit vedení školy. Při změně podmínek nebo funkcí aplikace jej projděte znovu.",
   },
   warn: {
     title: "Před použitím se poraďte s vedením",
@@ -107,7 +107,7 @@ const VERDICT_TEXTS: Readonly<Record<Level, Verdict>> = {
   },
   stop: {
     title: "Aplikaci zatím nepoužívejte",
-    text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na rozpor s předpisy. Vyřešte nejdřív body označené „Riziko“.",
+    text: "Alespoň jedna odpověď ukazuje na vážné riziko pro žáky nebo na možný rozpor s předpisy. Vyřešte nejdřív body označené „Riziko“.",
   },
 };
 
@@ -125,3 +125,18 @@ export const VERDICT: Readonly<Record<Level, Verdict>> = {
   warn: czVerdict(VERDICT_TEXTS.warn),
   stop: czVerdict(VERDICT_TEXTS.stop),
 };
+
+/** Odpovědi, které vedly k červené; když je jen jedna, verdikt ji jmenuje. */
+export function stopCauses(answered: readonly AnsweredQuestion[]): AnsweredQuestion[] {
+  return answered.filter((item) => item.option.level === "stop");
+}
+
+/** Učitel toho o aplikaci zatím ví málo: „Nevím“ aspoň u poloviny otázek. */
+export function mostlyUnknown(answered: readonly AnsweredQuestion[]): boolean {
+  const unknownCount = answered.filter((item) => item.option.id === "unknown").length;
+  return answered.length > 0 && unknownCount * 2 >= answered.length;
+}
+
+export function unknownTotal(answered: readonly AnsweredQuestion[]): number {
+  return answered.filter((item) => item.option.id === "unknown").length;
+}

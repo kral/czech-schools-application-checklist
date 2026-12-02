@@ -18,11 +18,11 @@ const CHECKS: readonly LeadershipCheck[] = [
     refs: [gdpr("čl. 28 odst. 3")],
   },
   {
-    text: "Víme, kde jsou data uložena. Pokud se předávají mimo EU/EHP, jsou splněny podmínky pro předání (rozhodnutí o odpovídající ochraně nebo vhodné záruky).",
+    text: "Je známo, kde jsou data uložena. Pokud se předávají mimo EU/EHP, jsou splněny podmínky pro předání (rozhodnutí o odpovídající ochraně nebo vhodné záruky).",
     refs: [gdpr("čl. 44 až 49")],
   },
   {
-    text: "Aplikace je zapsaná v záznamech o činnostech zpracování.",
+    text: "Zpracování v aplikaci je zapsané v záznamech o činnostech zpracování.",
     refs: [gdpr("čl. 30")],
   },
   {
@@ -38,7 +38,7 @@ const CHECKS: readonly LeadershipCheck[] = [
     refs: [gdpr("čl. 13")],
   },
   {
-    text: "Žák, jehož zákonní zástupci souhlas nedali nebo ho odvolali, případně vznesli námitku, má rovnocenné náhradní řešení.",
+    text: "Žák, jehož zákonní zástupci souhlas nedali nebo ho odvolali, případně vznesli námitku, které škola vyhověla, má rovnocenné náhradní řešení.",
     refs: [gdpr("čl. 7 odst. 3 a 4"), gdpr("čl. 21 odst. 1")],
   },
 ];

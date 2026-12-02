@@ -1,6 +1,7 @@
 import { cz } from "./typography.ts";
 
 /** Datum, ke kterému byly ověřeny citované předpisy. Při revizi textů aktualizujte. */
+export const LEGAL_AS_OF_ISO = "2026-12-02";
 export const LEGAL_AS_OF = cz("2. 12. 2026");
 
 export const REPO_URL = "https://github.com/kral/czech-schools-application-checklist";
@@ -20,3 +21,10 @@ export const ISSUES_URL = `${REPO_URL}/issues`;
  * stránku, nic se neodesílá. Před zveřejněním doplňte; do té doby se odkaz nezobrazí.
  */
 export const CONTACT_FORM_URL: string = "https://forms.gle/EQU6UAifCUvpZb1q8";
+
+/** Věta o autorovi do patičky. */
+export const AUTHOR_NOTE =
+  "Autor pracuje 20 let v IT a v oblasti compliance, není advokát. Texty nepřezkoumal nezávislý advokát. Projekt je bezplatný, bez reklamy a bez vazby na dodavatele aplikací.";
+
+/** Po této době bez revize web upozorní, že texty mohou být zastaralé. */
+export const STALE_AFTER_MONTHS = 12;

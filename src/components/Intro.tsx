@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { HeroArt } from "./HeroArt.tsx";
 import { PrivacyNote } from "./PrivacyNote.tsx";
 import { Semaphore } from "./Semaphore.tsx";
+import { StaleNotice } from "./StaleNotice.tsx";
 import { Typeset } from "./Typeset.tsx";
 
 export function Intro(): ReactElement {
@@ -18,15 +19,13 @@ export function Intro(): ReactElement {
       <Typeset>
         <p>
           Odpovězte na pár otázek o aplikaci, kterou chcete se žáky používat. Zabere to 5 až 10
-          minut, mějte po ruce podmínky použití aplikace. Na konci dostanete doporučení a PDF pro
-          vedení školy nebo pověřence pro ochranu osobních údajů (člověka, který škole radí s
-          ochranou osobních údajů).
+          minut. Na konci dostanete doporučení a PDF pro vedení školy.
         </p>
         <p className="small">
-          Když odpověď neznáte, zvolte „Nevím“. U každé otázky najdete vysvětlení a odkazy na
-          zákony.
+          Odpověď neznáte? Zvolte „Nevím“. Mějte po ruce podmínky použití aplikace.
         </p>
       </Typeset>
+      <StaleNotice />
       <PrivacyNote />
       <HeroArt />
     </header>

@@ -212,8 +212,8 @@ a:hover {
 }
 
 .privacy {
-  margin-top: 1.5rem;
-  padding: 1rem 1.15rem 1.05rem;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
   max-width: 34rem;
   color: #fff;
   background: color-mix(in srgb, #fff 9%, transparent);
@@ -221,17 +221,35 @@ a:hover {
   border-radius: var(--radius-control);
 }
 
-.privacy h2 {
+.privacy summary {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.5rem;
+  min-height: 2.75rem;
   font-family: var(--font-display);
   font-size: var(--step-1);
+  font-weight: 700;
   line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
 }
 
-.privacy h2::before {
+.privacy summary::-webkit-details-marker {
+  display: none;
+}
+
+.privacy summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.privacy[open] summary::after {
+  content: "−";
+}
+
+.privacy summary::before {
   content: "";
   flex: none;
   width: 1.05rem;
@@ -242,7 +260,7 @@ a:hover {
 }
 
 .privacy ul {
-  margin: 0;
+  margin: 0.4rem 0 0.3rem;
   padding-left: 1.1rem;
   font-size: var(--step-0);
   line-height: 1.45;
@@ -517,6 +535,10 @@ fieldset.question {
   background: var(--stop-bg);
 }
 
+.advice-info {
+  background: var(--tint);
+}
+
 /* Odznaky úrovní: tvar ikony + text + barva */
 
 .badge {
@@ -544,6 +566,11 @@ fieldset.question {
 
 .badge-stop {
   color: var(--stop);
+}
+
+.badge-followup {
+  padding-left: 0.6rem;
+  color: var(--link);
 }
 
 .level-icon {
@@ -755,15 +782,36 @@ fieldset.question {
 
 .verdict > p.disclaimer,
 .disclaimer {
-  font-size: var(--step--1);
+  max-width: none;
+  font-size: var(--step-0);
   color: var(--muted);
+}
+
+.verdict-notes p {
+  max-width: none;
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid currentcolor;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  font-size: var(--step-0);
+  font-weight: 600;
+}
+
+.stale {
+  margin: 1rem 0 0;
+  padding: 0.7rem 1rem;
+  max-width: 34rem;
+  border-radius: var(--radius-control);
+  background: var(--warn-bg);
+  color: var(--text);
+  font-weight: 600;
 }
 
 .findings-title,
 .leadership h3 {
-  margin: 1.25rem 0 0.5rem;
+  margin: 1.25rem 0 0.6rem;
   font-family: var(--font-display);
-  font-size: var(--step-0);
+  font-size: var(--step-1);
   line-height: 1.25;
 }
 
@@ -776,7 +824,7 @@ fieldset.question {
 .leadership ul {
   margin: 0 0 0.5rem;
   padding-left: 1.2rem;
-  font-size: var(--step--1);
+  font-size: var(--step-0);
 }
 
 .leadership li + li {
@@ -856,6 +904,7 @@ button.primary:active {
 }
 
 .legal {
+  max-width: var(--measure);
   margin: 1.5rem 0;
   padding: 1rem 1.15rem;
   background: var(--tint);
@@ -907,6 +956,13 @@ button.primary:active {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.25rem 1rem;
+}
+
+.progress-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
 }
 
 .progress-count {
@@ -975,9 +1031,12 @@ button.primary:active {
 @media screen and (min-width: 40rem) {
   .comparison,
   .legal,
-  .site-footer .small,
-  .leadership ul {
+  .site-footer .small {
     font-size: 0.9375rem;
+  }
+
+  .leadership ul {
+    font-size: 1.0625rem;
   }
 
   :root {
@@ -1161,6 +1220,30 @@ button.primary:active {
 
   .print-footer {
     margin-top: 20pt;
+  }
+
+  .print-verdict {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .print-why {
+    font-size: 8pt;
+    line-height: 1.3;
+  }
+
+  .print-next {
+    margin: 2pt 0 6pt;
+    font-size: 9pt;
+    font-style: italic;
+  }
+
+  .verdict-notes p {
+    margin: 4pt 0 0;
+    padding: 3pt 6pt;
+    border-left: 2pt solid #000;
+    background: none;
+    font-size: 9.5pt;
   }
 
   .leadership {

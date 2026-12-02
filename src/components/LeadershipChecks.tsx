@@ -1,18 +1,18 @@
 import type { ReactElement } from "react";
 
 import { LEADERSHIP_CHECKS } from "../data/leadership.ts";
-import { shortRef } from "../report.ts";
+import { shortRefs } from "../report.ts";
 import { cz } from "../typography.ts";
 
 /** Body, které checklist neověřuje a musí je posoudit vedení školy. Na obrazovce u každého verdiktu. */
 export function LeadershipChecks(): ReactElement {
   return (
     <div className="leadership">
-      <h3>{cz("Co musí před schválením ověřit vedení školy nebo pověřenec")}</h3>
+      <h3>{cz("Co má před schválením ověřit vedení školy nebo pověřenec")}</h3>
       <ul>
         {LEADERSHIP_CHECKS.map((check) => (
           <li key={check.text}>
-            {check.text} <span className="cite">({check.refs.map(shortRef).join("; ")})</span>
+            {check.text} <span className="cite">({shortRefs(check.refs)})</span>
           </li>
         ))}
       </ul>

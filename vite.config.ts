@@ -50,6 +50,7 @@ export default defineConfig({
         "src/report.ts",
         "src/legal.ts",
         "src/config.ts",
+        "src/staleness.ts",
         "src/data/**",
       ],
       thresholds: { lines: 100, functions: 100, branches: 100, statements: 100 },

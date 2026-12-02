@@ -17,6 +17,8 @@ export interface AnswerOption {
   readonly level: Level;
   /** Co má učitel udělat, když zvolí tuto odpověď. */
   readonly advice: string;
+  /** Odpověď jen odemyká doplňující otázky; místo „V pořádku“ se ukáže neutrální štítek. */
+  readonly followUp?: true;
 }
 
 export interface Question {

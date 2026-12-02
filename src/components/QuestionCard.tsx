@@ -3,7 +3,7 @@ import { type ChangeEvent, type ReactElement, useCallback } from "react";
 import { selectedOption } from "../evaluate.ts";
 import type { AnswerOption, Answers, Question } from "../model.ts";
 import { questionAnchor } from "../progress.ts";
-import { LevelBadge } from "./LevelBadge.tsx";
+import { OptionBadge } from "./OptionBadge.tsx";
 import { WhyAccordion } from "./WhyAccordion.tsx";
 
 interface OptionsProps {
@@ -68,8 +68,8 @@ export function QuestionCard({ number, question, answers, onAnswer }: Props): Re
       )}
       <AnswerOptions question={question} selected={selected} onAnswer={onAnswer} />
       {selected === undefined ? null : (
-        <output className={`advice advice-${selected.level}`}>
-          <LevelBadge level={selected.level} /> {selected.advice}
+        <output className={`advice advice-${selected.followUp === true ? "info" : selected.level}`}>
+          <OptionBadge option={selected} /> {selected.advice}
         </output>
       )}
       <WhyAccordion question={question} />

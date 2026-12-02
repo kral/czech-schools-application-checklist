@@ -1,4 +1,4 @@
-/** Oficiální materiály, na které checklist odkazuje jako na autoritativní zdroj. */
+/** Kde hledat oficiální výklad. Úřady s checklistem nespolupracují a neschvalují ho. */
 export interface OfficialSource {
   readonly title: string;
   readonly publisher: string;
@@ -12,18 +12,13 @@ export const OFFICIAL_SOURCES: readonly OfficialSource[] = [
     url: "https://digitalizace.rvp.cz/files/2025-faq-ai-a-pravo-ve-skole.pdf",
   },
   {
-    title: "Stručný návod na zabezpečení procesů souvisejících s GDPR",
+    title: "Stručný návod na zabezpečení procesů souvisejících s GDPR (2018)",
     publisher: "MŠMT",
     url: "https://msmt.gov.cz/dokumenty-3/strucny-navod-na-zabezpeceni-procesu-souvisejicich-s-gdpr",
   },
   {
-    title: "Úřad pro ochranu osobních údajů",
+    title: "Úřad pro ochranu osobních údajů: dozorový úřad pro GDPR",
     publisher: "ÚOOÚ",
     url: "https://uoou.gov.cz/",
-  },
-  {
-    title: "Standard konektivity škol a Bezpečná digitální infrastruktura školy",
-    publisher: "MŠMT",
-    url: "https://www.edu.cz/digitalizujeme/standard-konektivity-skol/",
   },
 ];

@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 import {
   AUTHOR,
+  AUTHOR_NOTE,
   CHECKLIST_VERSION,
   CONTACT_FORM_URL,
   ISSUES_URL,
@@ -32,7 +33,7 @@ export function SiteFooter(): ReactElement {
           Verze checklistu {CHECKLIST_VERSION}, právní stav ke dni {LEGAL_AS_OF}. {HOSTING_NOTE}
         </p>
         <p className="small">
-          Autor: <a href={AUTHOR.url}>{AUTHOR.name}</a>. Návrhy a chyby pište do{" "}
+          Autor: <a href={AUTHOR.url}>{AUTHOR.name}</a>. {AUTHOR_NOTE} Návrhy a chyby pište do{" "}
           <a href={ISSUES_URL}>GitHub Issues</a>
           {CONTACT_FORM_URL === "" ? null : (
             <>
@@ -42,7 +43,7 @@ export function SiteFooter(): ReactElement {
           )}
           . Otevřený projekt: <a href={REPO_URL}>zdrojový kód na GitHubu</a>, kód pod licencí MIT,
           texty pod licencí CC BY 4.0. Písma Bricolage Grotesque a Source Sans 3 pod licencí SIL OFL
-          1.1.
+          1.1 (<a href="/licenses.txt">licence knihoven a písem</a>).
         </p>
       </Typeset>
     </footer>

@@ -5,7 +5,7 @@ export const INSPIRATION = {
   organization: "Kennisnet",
   organizationUrl: "https://www.kennisnet.nl/",
   intro:
-    "Inspirací byl app checker nizozemské organizace Kennisnet. Kennisnet je nadace (stichting) financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT. Nejde o úřad. Tento checklist je otevřený komunitní projekt, není to oficiální nástroj MŠMT. Srovnání podle stavu k 2. 12. 2026.",
+    "Inspirací byl app checker nizozemské organizace Kennisnet. Kennisnet je nadace (stichting) financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT. Nejde o úřad a na tomto checklistu se nepodílel. Tento checklist je otevřený komunitní projekt, není to oficiální nástroj MŠMT. Srovnání podle stavu k 2. 12. 2026.",
 } as const;
 
 export interface ComparisonRow {

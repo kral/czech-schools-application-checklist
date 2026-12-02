@@ -8,6 +8,7 @@ import { QuestionCard } from "./components/QuestionCard.tsx";
 import { ResultPanel } from "./components/ResultPanel.tsx";
 import { SiteFooter } from "./components/SiteFooter.tsx";
 import { useChecklist } from "./useChecklist.ts";
+import { useHashFocus } from "./useHashFocus.ts";
 
 function today(): string {
   return new Date().toLocaleDateString("cs-CZ");
@@ -30,6 +31,8 @@ function printReport(appName: string): void {
 
 export function App(): ReactElement {
   const { answers, info, questions, evaluation, progress, setInfo, answer, reset } = useChecklist();
+
+  useHashFocus();
 
   const handlePrint = useCallback((): void => {
     printReport(info.appName);

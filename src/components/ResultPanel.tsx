@@ -7,6 +7,7 @@ import { LevelBadge } from "./LevelBadge.tsx";
 import { RESULT_ID } from "./ProgressBar.tsx";
 import { Semaphore } from "./Semaphore.tsx";
 import { Typeset } from "./Typeset.tsx";
+import { VerdictNotes } from "./VerdictNotes.tsx";
 
 function CompleteVerdict({
   evaluation,
@@ -18,6 +19,7 @@ function CompleteVerdict({
       <Semaphore show={evaluation.level} className="verdict-semaphore" />
       <h2 id="result-title">{VERDICT[evaluation.level].title}</h2>
       <p>{VERDICT[evaluation.level].text}</p>
+      <VerdictNotes evaluation={evaluation} />
       <p className="disclaimer">{RESULT_DISCLAIMER}</p>
       {evaluation.findings.length === 0 ? null : (
         <h3 className="findings-title">Body k řešení: {evaluation.findings.length}</h3>
