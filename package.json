@@ -2,6 +2,7 @@
   "name": "czech-schools-application-checklist",
   "version": "2026.12.0",
   "private": true,
+  "homepage": "https://overappku.cz/",
   "license": "MIT",
   "author": {
     "name": "Jiří Král",

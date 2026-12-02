@@ -21,9 +21,9 @@ export const ISSUES_URL = `${REPO_URL}/issues`;
 
 /**
  * Kontaktní formulář správce (Google Forms), odkaz mimo web. Odkazem se jen přejde na jinou
- * stránku, nic se neodesílá. Před zveřejněním doplňte; do té doby se odkaz nezobrazí.
+ * stránku, sám web nic neodesílá.
  */
-export const CONTACT_FORM_URL: string = "https://forms.gle/EQU6UAifCUvpZb1q8";
+export const CONTACT_FORM_URL = "https://forms.gle/EQU6UAifCUvpZb1q8";
 
 /** Věta o autorovi do patičky. */
 export const AUTHOR_NOTE =

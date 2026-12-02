@@ -37,14 +37,12 @@ export function DataNotice(): ReactElement {
       {DATA_NOTICE.map((paragraph) => (
         <p key={paragraph}>{cz(paragraph)}</p>
       ))}
-      {CONTACT_FORM_URL === "" ? null : (
-        <p>
-          <a href={CONTACT_FORM_URL} target="_blank" rel="noreferrer">
-            {cz("Kontaktní formulář autora")}
-            <span className="visually-hidden">{NEW_WINDOW}</span>
-          </a>
-        </p>
-      )}
+      <p>
+        <a href={CONTACT_FORM_URL} target="_blank" rel="noreferrer">
+          {cz("Kontaktní formulář autora")}
+          <span className="visually-hidden">{NEW_WINDOW}</span>
+        </a>
+      </p>
     </details>
   );
 }
