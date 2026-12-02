@@ -14,6 +14,20 @@ Rozpracované odpovědi drží jen `sessionStorage` dané karty: přežijí obno
 
 Texty ujištění pro učitele jsou v [`src/privacy.ts`](src/privacy.ts).
 
+## Inspirace
+
+Projekt vychází z [app checkeru](https://aanpakibp.kennisnet.nl/?p=3446) nizozemské organizace [Kennisnet](https://www.kennisnet.nl/). Kennisnet je nezisková nadace financovaná nizozemským ministerstvem školství (OCW), která školám pomáhá s ICT; není to úřad. Tento checklist je komunitní projekt, ne oficiální nástroj MŠMT.
+
+|               | Kennisnet app checker                                    | Tento checklist                                        |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| Rozsah        | 6 otázek ve 3 částech                                    | 11 otázek, u AI 3 doplňující                           |
+| Vyhodnocení   | v pořádku / možný rozpor s GDPR / ověřit, u každé otázky | totéž + celkový verdikt (semafor)                      |
+| Výstup        | přehled k vytištění                                      | PDF s doporučeními, vysvětlením a citacemi             |
+| Právní odkazy | obecně GDPR                                              | konkrétní ustanovení českých a unijních předpisů       |
+| Otázky navíc  | zkušenosti kolegů, zda škola aplikaci už používá         | věk, kontakt s cizími, fotky, úřední dokumenty, AI Act |
+
+Srovnání na webu je v [`src/data/inspiration.ts`](src/data/inspiration.ts).
+
 ## Úprava otázek
 
 - Otázky, možnosti odpovědí, doporučení a vysvětlení: [`src/data/questions.ts`](src/data/questions.ts)

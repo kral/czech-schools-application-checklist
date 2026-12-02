@@ -5,6 +5,7 @@ import { ACTS } from "../data/acts.ts";
 import type { LegalRef } from "../model.ts";
 import { HOSTING_NOTE } from "../privacy.ts";
 import { cz } from "../typography.ts";
+import { Inspiration } from "./Inspiration.tsx";
 import { LegalRefs } from "./LegalRefs.tsx";
 import { Typeset } from "./Typeset.tsx";
 
@@ -21,6 +22,7 @@ export function SiteFooter(): ReactElement {
         <summary>Použité předpisy</summary>
         <LegalRefs refs={ALL_ACTS} />
       </details>
+      <Inspiration />
       <Typeset>
         <p className="small">
           Právní stav ke dni {LEGAL_AS_OF}. Checklist je orientační pomůcka a nenahrazuje posouzení
